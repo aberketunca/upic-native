@@ -18,11 +18,11 @@ public:
     void paint(juce::Graphics& g) override
     {
         auto r = getLocalBounds();
-        g.setFont(mono(9.0f));
+        g.setFont(mono(10.5f));
         g.setColour(col::text);
         g.drawText(format(param.convertFrom0to1(param.getValue())), r.removeFromTop(14), juce::Justification::centred, false);
         g.setColour(col::textDim);
-        g.drawText(label, r.removeFromBottom(14), juce::Justification::centred, false);
+        g.drawText(label.toLowerCase(), r.removeFromBottom(14), juce::Justification::centred, false);
 
         const auto tr = trackBounds();
         g.setColour(col::hairline);

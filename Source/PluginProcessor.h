@@ -5,6 +5,7 @@
 #include "DSP/SketchEngine.h"
 #include "DSP/GlitchFX.h"
 #include "DSP/MasterFX.h"
+#include "DSP/SpectralFilter.h"
 #include "DSP/Wavetable.h"
 
 namespace upic
@@ -101,6 +102,8 @@ private:
     upic::VoiceManager voices;
     upic::SketchEngine sketch;
     upic::GlitchFX glitch;
+    upic::SpectralFilter specFilter;
+    int cachedFft = -1, cachedWin = -1, cachedOverlap = -1;
     upic::Chorus chorus;
     upic::FDNReverb reverb;
 
@@ -115,6 +118,12 @@ private:
     std::atomic<float>* harmParam = nullptr;
     std::atomic<float>* rollParam = nullptr;
     std::atomic<float>* phaseParam = nullptr;
+    std::atomic<float>* fftParam = nullptr;
+    std::atomic<float>* windowParam = nullptr;
+    std::atomic<float>* overlapParam = nullptr;
+    std::atomic<float>* fxModeParam = nullptr;
+    std::atomic<float>* fxAmountParam = nullptr;
+    std::atomic<float>* fxMixParam = nullptr;
     std::atomic<float>* chorusParam = nullptr;
     std::atomic<float>* reverbParam = nullptr;
     std::atomic<float>* driftParam = nullptr;

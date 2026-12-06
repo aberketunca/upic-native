@@ -4,6 +4,7 @@
 #include "UI/PageSwitcherBar.h"
 #include "UI/EnvelopePanel.h"
 #include "UI/WavetableEditor.h"
+#include "UI/FilterPanel.h"
 
 class UpicEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
@@ -27,6 +28,7 @@ private:
     juce::Rectangle<int> consoleArea;
     juce::Rectangle<int> wellRect(int i) const;
     upic::ui::EnvelopePanel envPanel;
+    upic::ui::FilterPanel filterPanel;
     upic::ui::FlatButton waveButton { "WAVE" }, presetButton { "PRESET" };
     upic::ui::WavetableEditor tableEditor;
     std::unique_ptr<upic::ui::Fader> chorusFader, reverbFader, chopFader, driftFader;

@@ -253,13 +253,13 @@ void DraftingCanvas::paint(juce::Graphics& g)
 
     const int selGroup = selectedArc >= 0 ? proc.score.groupOf(selectedArc) : 0;
     for (const auto& a : proc.score.arcs(page))
-        drawArc(g, a, (a.id == selectedArc || (selGroup != 0 && a.group == selGroup)) ? col::orange : col::ink, 1.5f);
+        drawArc(g, a, (a.id == selectedArc || (selGroup != 0 && a.group == selGroup)) ? col::orange : col::stroke, 1.5f);
 
     if (stroke.size() >= 2)
     {
         Arc tmp;
         tmp.points = stroke;
-        drawArc(g, tmp, col::ink.withAlpha(0.7f), 1.5f);
+        drawArc(g, tmp, col::stroke.withAlpha(0.7f), 1.5f);
     }
 
     const float px = proc.playheadNorm.load(std::memory_order_relaxed) * (float) getWidth();
@@ -288,7 +288,7 @@ void DraftingCanvas::drawGrid(juce::Graphics& g) const
         }
 
     // horizontal pitch lines on every C; A4 gets a slightly stronger line
-    g.setFont(mono(9.0f));
+    g.setFont(mono(10.5f));
     for (int oct = 0; oct <= 8; ++oct)
     {
         const float c = 16.3516f * std::pow(2.0f, (float) oct);
@@ -297,13 +297,13 @@ void DraftingCanvas::drawGrid(juce::Graphics& g) const
         g.setColour(col::hairline.withAlpha(0.7f));
         g.fillRect(0.0f, y, w, 1.0f);
         g.setColour(col::textDim.withAlpha(0.6f));
-        g.drawText("C" + juce::String(oct), 6, (int) y - 12, 30, 11, juce::Justification::left, false);
+        g.drawText("c" + juce::String(oct), 6, (int) y - 13, 30, 12, juce::Justification::left, false);
     }
     const float ya = toPixel(0.0f, yFromFreq(440.0f)).y;
     g.setColour(col::hairline.brighter(0.25f));
     g.fillRect(0.0f, ya, w, 1.0f);
     g.setColour(col::textDim);
-    g.drawText("A4", 6, (int) ya - 12, 30, 11, juce::Justification::left, false);
+    g.drawText("a4", 6, (int) ya - 13, 30, 12, juce::Justification::left, false);
 }
 
 void DraftingCanvas::drawCursor(juce::Graphics& g) const
@@ -312,7 +312,7 @@ void DraftingCanvas::drawCursor(juce::Graphics& g) const
         return;
 
     const auto c = cursorPos;
-    g.setColour(col::ink);
+    g.setColour(col::stroke);
     const float gap = 4.0f, arm = 11.0f;
     g.fillRect(c.x - gap - arm, c.y - 0.5f, arm, 1.0f);
     g.fillRect(c.x + gap,       c.y - 0.5f, arm, 1.0f);
@@ -325,10 +325,10 @@ void DraftingCanvas::drawCursor(juce::Graphics& g) const
         return;
 
     const auto n = toNorm(c);
-    const auto text = juce::String(freqFromY(n.y), 1) + " Hz | "
-                    + juce::String(n.x * proc.durationSecondsForUI(), 2).paddedLeft('0', 5) + "s | P"
+    const auto text = juce::String(freqFromY(n.y), 1) + " hz | "
+                    + juce::String(n.x * proc.durationSecondsForUI(), 2).paddedLeft('0', 5) + "s | p"
                     + juce::String(page + 1);
-    g.setFont(mono(11.0f));
+    g.setFont(mono(12.0f));
     juce::GlyphArrangement ga;
     ga.addLineOfText(g.getCurrentFont(), text, 0.0f, 0.0f);
     const int w = (int) std::ceil(ga.getBoundingBox(0, -1, true).getWidth()) + 12;

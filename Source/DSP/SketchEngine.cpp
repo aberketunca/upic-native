@@ -9,21 +9,14 @@ static constexpr double twoPi = 6.283185307179586;
 void SketchEngine::prepare(double sampleRate)
 {
     sr = sampleRate;
-    for (int i = 0; i < fftSize; ++i)
-    {
-        window[(size_t) i] = 0.5f * (1.0f - std::cos((float) twoPi * (float) i / (float) (fftSize - 1)));
-        trig[(size_t) i] = (float) std::cos(twoPi * i / fftSize);
-    }
-    // bit-reversal permutation
-    int bits = 0; while ((1 << bits) < fftSize) ++bits;
-    for (int i = 0; i < fftSize; ++i)
-    {
-        int r = 0;
-        for (int b = 0; b < bits; ++b) if (i & (1 << b)) r |= 1 << (bits - 1 - b);
-        rev[(size_t) i] = (uint16_t) r;
-    }
-    const double binW = sr / fftSize;
-    for (int k = 0; k < fftSize / 2; ++k)
+    configure(cfg.N, cfg.N / cfg.H, cfg.windowType);
+}
+
+void SketchEngine::configure(int size, int hopDivisor, int window)
+{
+    cfg.configure(size, hopDivisor, window);
+    const double binW = sr / cfg.N;
+    for (int k = 0; k < cfg.N / 2; ++k)
     {
         const double f = k * binW;
         tilt[(size_t) k] = f > 300.0 ? (float) std::pow(300.0 / f, 0.3) : 1.0f;   // gentle high-frequency roll-off
@@ -155,34 +148,9 @@ int SketchEngine::harmonics(const Params& p, Harm* h)
     return n;
 }
 
-void SketchEngine::ifft(float* re, float* im)
-{
-    for (int i = 0; i < fftSize; ++i)
-    {
-        const int j = rev[(size_t) i];
-        if (i < j) { std::swap(re[i], re[j]); std::swap(im[i], im[j]); }
-    }
-    for (int len = 1; len < fftSize; len <<= 1)
-    {
-        const int step = fftSize / (2 * len);
-        for (int a = 0; a < fftSize; a += 2 * len)
-            for (int k = 0; k < len; ++k)
-            {
-                const int tw = k * step;
-                const float c = trig[(size_t) tw];
-                const float s = trig[(size_t) ((tw + fftSize * 3 / 4) % fftSize)];   // sin(x) = cos(x - pi/2)
-                const int i0 = a + k, i1 = i0 + len;
-                const float tr = re[i1] * c - im[i1] * s, ti = re[i1] * s + im[i1] * c;
-                re[i1] = re[i0] - tr; im[i1] = im[i0] - ti;
-                re[i0] += tr;         im[i0] += ti;
-            }
-    }
-    const float g = 1.0f / (float) fftSize;
-    for (int i = 0; i < fftSize; ++i) { re[i] *= g; im[i] *= g; }
-}
-
 void SketchEngine::generateFrame(bool playing, double tCenter, double duration, const Params& P)
 {
+    const int fftSize = cfg.N, hop = cfg.H;
     const double dtFrame = (double) hop / sr;
     const double tn = tCenter / duration;
     for (auto& s : states) s.seen = false;
@@ -289,8 +257,12 @@ void SketchEngine::generateFrame(bool playing, double tCenter, double duration, 
             const int bin = (int) (f / binW);
             if (bin <= 0 || bin >= fftSize / 2) continue;
 
-            const float a = amp * harm[k].amplitude * comp * (float) (fftSize / 4) * 0.5f;
-            const float phase = (float) (twoPi * rnd01() * P.phaseRandom);
+            const float a = amp * harm[k].amplitude * comp * (float) fftSize * 0.25f / cfg.sumWin;   // steady-state level independent of size, window and overlap
+            // Phase advances at the bin-centre rate so partials stay coherent from frame to
+            // frame; PHASE scatters it from clean (0) to fully random (100%).
+            float& ph = s.ph[(size_t) k];
+            ph = (float) std::fmod((double) ph + twoPi * (double) bin * hop / fftSize, twoPi);
+            const float phase = ph + (float) (twoPi * (rnd01() - 0.5) * P.phaseRandom);
             const float er = a * std::cos(phase), ei = a * std::sin(phase);
             const int m = fftSize - bin;
             reL[(size_t) bin] += er * gl; imL[(size_t) bin] += ei * gl;
@@ -309,13 +281,13 @@ void SketchEngine::generateFrame(bool playing, double tCenter, double duration, 
             reL[(size_t) k] *= t; imL[(size_t) k] *= t; reL[(size_t) (fftSize - k)] *= t; imL[(size_t) (fftSize - k)] *= t;
             reR[(size_t) k] *= t; imR[(size_t) k] *= t; reR[(size_t) (fftSize - k)] *= t; imR[(size_t) (fftSize - k)] *= t;
         }
-        ifft(reL.data(), imL.data());
-        ifft(reR.data(), imR.data());
+        cfg.transform(reL.data(), imL.data(), true);
+        cfg.transform(reR.data(), imR.data(), true);
         for (int i = 0; i < fftSize; ++i)
         {
             const int idx = (writeIdx + i) % ringSize;
-            accL[(size_t) idx] += reL[(size_t) i] * window[(size_t) i];
-            accR[(size_t) idx] += reR[(size_t) i] * window[(size_t) i];
+            accL[(size_t) idx] += reL[(size_t) i] * cfg.window[i];
+            accR[(size_t) idx] += reR[(size_t) i] * cfg.window[i];
         }
     }
     writeIdx = (writeIdx + hop) % ringSize;
@@ -324,6 +296,7 @@ void SketchEngine::generateFrame(bool playing, double tCenter, double duration, 
 void SketchEngine::process(bool playing, double start, double duration, const Params& P,
                            float* L, float* R, int n)
 {
+    const int fftSize = cfg.N, hop = cfg.H;
     int done = 0;
     while (done < n)
     {

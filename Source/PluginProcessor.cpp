@@ -21,6 +21,18 @@ juce::AudioProcessorValueTreeState::ParameterLayout UpicProcessor::createLayout(
                                                                   "SK MOOG", "SK JUNO", "SK DX7", "SK VOX", "SK EPIANO", "SK PAD",
                                                                   "SK SSAW", "SK 303", "SK CHOIR", "SK CLAV" },
                                                  upic::VoiceManager::numWaves));
+    l.add(std::make_unique<AudioParameterChoice>(ParameterID { "fftSize", 1 }, "FFT Size",
+                                                 StringArray { "512", "1024", "2048", "4096" }, 2));
+    l.add(std::make_unique<AudioParameterChoice>(ParameterID { "window", 1 }, "Window",
+                                                 StringArray { "HANN", "HAMMING", "BLACKMAN", "SINE", "TRIANGLE", "GAUSS", "RECT" }, 0));
+    l.add(std::make_unique<AudioParameterChoice>(ParameterID { "overlap", 1 }, "Overlap",
+                                                 StringArray { "50%", "75%", "87.5%" }, 1));
+    l.add(std::make_unique<AudioParameterChoice>(ParameterID { "fxMode", 1 }, "Spectral Filter",
+                                                 StringArray { "OFF", "LOWPASS", "HIGHPASS", "GATE", "TILT", "SMEAR", "FREEZE", "SHIFT", "COMB" }, 0));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "fxAmount", 1 }, "Filter Amount",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 50.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "fxMix", 1 }, "Filter Mix",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 100.0f));
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "harm", 1 }, "Harmonics",
                                                 NormalisableRange<float>(0.0f, 32.0f, 1.0f), 4.0f));
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "roll", 1 }, "Rolloff",
@@ -58,6 +70,12 @@ UpicProcessor::UpicProcessor()
     decayParam    = apvts.getRawParameterValue("decay");
     sustainParam  = apvts.getRawParameterValue("sustain");
     releaseParam  = apvts.getRawParameterValue("release");
+    fftParam      = apvts.getRawParameterValue("fftSize");
+    windowParam   = apvts.getRawParameterValue("window");
+    overlapParam  = apvts.getRawParameterValue("overlap");
+    fxModeParam   = apvts.getRawParameterValue("fxMode");
+    fxAmountParam = apvts.getRawParameterValue("fxAmount");
+    fxMixParam    = apvts.getRawParameterValue("fxMix");
     harmParam     = apvts.getRawParameterValue("harm");
     rollParam     = apvts.getRawParameterValue("roll");
     phaseParam    = apvts.getRawParameterValue("phase");
@@ -112,7 +130,9 @@ void UpicProcessor::prepareToPlay(double sr, int)
 {
     sampleRate = sr;
     voices.prepare(sr);
+    cachedFft = cachedWin = cachedOverlap = -1;
     sketch.prepare(sr);
+    specFilter.prepare(sr);
     sketch.setSnapshot(currentSnap);
     glitch.prepare(sr);
     chorus.prepare(sr);
@@ -173,6 +193,19 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         }
     }
 
+    {
+        // transform settings are shared by the synthesis engine and the spectral filter
+        const int fft = (int) fftParam->load(), win = (int) windowParam->load(), ov = (int) overlapParam->load();
+        if (fft != cachedFft || win != cachedWin || ov != cachedOverlap)
+        {
+            cachedFft = fft; cachedWin = win; cachedOverlap = ov;
+            const int size = 512 << juce::jlimit(0, 3, fft);
+            const int div = 2 << juce::jlimit(0, 2, ov);
+            sketch.configure(size, div, win);
+            specFilter.configure(size, div, win);
+        }
+    }
+
     const double duration = scoreSeconds();
     if (lastDuration > 0.0 && std::abs(duration - lastDuration) > 1.0e-9)
         positionSeconds *= duration / lastDuration;   // a tempo change keeps the playhead at the same place in the score
@@ -222,6 +255,7 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         sp.activePage = vp.activePage;
         sketch.process(isPlaying && useSketch, positionSeconds, duration, sp, left, right, n);
         glitch.process(left, right, n, chopParam->load() * 0.01f);
+        specFilter.process(left, right, n, (int) fxModeParam->load(), fxAmountParam->load() * 0.01f, fxMixParam->load() * 0.01f);
         chorus.process(left, right, n, chorusParam->load() * 0.01f);
         reverb.process(left, right, n, reverbParam->load() * 0.01f);
 

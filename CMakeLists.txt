@@ -43,6 +43,8 @@ target_sources(UPICNative PRIVATE
   Source/Model/ScoreDocument.cpp
   Source/DSP/VoiceManager.cpp
   Source/DSP/Wavetable.cpp
+  Source/DSP/Stft.cpp
+  Source/DSP/SpectralFilter.cpp
   Source/DSP/SketchEngine.cpp
   Source/DSP/GlitchFX.cpp
   Source/DSP/MasterFX.cpp

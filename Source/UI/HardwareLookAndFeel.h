@@ -6,16 +6,17 @@ namespace upic::ui
 {
 namespace col
 {
-    inline const juce::Colour chassis   { 0xff0d0e10 };
-    inline const juce::Colour page      { 0xff121417 };
-    inline const juce::Colour well      { 0xff16181c };
-    inline const juce::Colour hairline  { 0xff262930 };
+    inline const juce::Colour chassis   { 0xff060708 };
+    inline const juce::Colour page      { 0xff0a0b0d };
+    inline const juce::Colour well      { 0xff0d0f11 };
+    inline const juce::Colour hairline  { 0xff23262c };
     inline const juce::Colour ink       { 0xfff2f4f8 };
+    inline const juce::Colour stroke    { 0xfff3e2a2 };   // drawn arcs: pale warm yellow;
     inline const juce::Colour orange    { 0xffff5500 };
-    inline const juce::Colour ghost     { 0xff2e3440 };
+    inline const juce::Colour ghost     { 0xff2c323d };
     inline const juce::Colour phosphor  { 0xff00d285 };
-    inline const juce::Colour text      { 0xffe6e8ec };
-    inline const juce::Colour textDim   { 0xff7d8491 };
+    inline const juce::Colour text      { 0xfff4f5f8 };
+    inline const juce::Colour textDim   { 0xffa6aebb };
 }
 
 inline juce::Font mono(float height, bool bold = false)
@@ -43,7 +44,7 @@ public:
         setColour(juce::PopupMenu::highlightedTextColourId, col::ink);
     }
 
-    juce::Font getPopupMenuFont() override { return mono(12.0f); }
+    juce::Font getPopupMenuFont() override { return mono(13.0f); }
 
     void drawPopupMenuBackground(juce::Graphics& g, int w, int h) override
     {
@@ -82,8 +83,8 @@ public:
         }
 
         g.setColour(on ? col::ink : col::textDim);
-        g.setFont(mono(11.0f, on));
-        g.drawText(getButtonText(), getLocalBounds(), juce::Justification::centred, false);
+        g.setFont(mono(12.0f, on));
+        g.drawText(getButtonText().toLowerCase(), getLocalBounds(), juce::Justification::centred, false);
     }
 };
 
@@ -120,7 +121,7 @@ public:
         if (showValue)
         {
             g.setColour(col::text);
-            g.setFont(mono(8.5f));
+            g.setFont(mono(9.5f));
             g.drawText(format(param.convertFrom0to1(v)), r.toNearestInt(), juce::Justification::centred, false);
         }
         else
@@ -192,12 +193,12 @@ public:
 
         auto inner = getLocalBounds().reduced(8, 0);
         g.setColour(col::textDim);
-        g.setFont(mono(10.0f));
-        g.drawText(label, inner, juce::Justification::centredLeft, false);
+        g.setFont(mono(11.0f));
+        g.drawText(label.toLowerCase(), inner, juce::Justification::centredLeft, false);
         if (! editor.isVisible())
         {
             g.setColour(col::text);
-            g.setFont(mono(12.0f));
+            g.setFont(mono(13.0f));
             g.drawText(juce::String(param.convertFrom0to1(param.getValue()), dp) + unit, inner,
                        juce::Justification::centredRight, false);
         }

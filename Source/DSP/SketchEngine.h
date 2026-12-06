@@ -1,6 +1,7 @@
 #pragma once
 #include "../Model/ScoreDocument.h"
 #include "VoiceManager.h"
+#include "Stft.h"
 #include <array>
 
 namespace upic
@@ -14,8 +15,6 @@ namespace upic
 class SketchEngine
 {
 public:
-    static constexpr int fftSize = 2048;
-    static constexpr int hop = 512;
     static constexpr int ringSize = 16384;
     static constexpr int maxStates = 64;
     static constexpr int maxHarmonics = 128;
@@ -36,6 +35,8 @@ public:
     };
 
     void prepare(double sampleRate);
+    // Transform size (512..4096), hop divisor (2/4/8) and window type.
+    void configure(int size, int hopDivisor, int window);
     void setSnapshot(const ScoreSnapshot* s) { snap = s; }
 
     // Adds into L/R.
@@ -52,11 +53,11 @@ private:
         float level = 0.0f, lastFreq = 440.0f, lastAmp = 1.0f, pan = 0.0f;
         float drift = 0.0f, driftTarget = 0.0f;
         double age = 0.0;
+        std::array<float, maxHarmonics> ph {};   // per-partial phase, advanced at the bin-centre rate
     };
 
     void generateFrame(bool playing, double tCenter, double duration, const Params& p);
     int harmonics(const Params& p, Harm* out);
-    void ifft(float* re, float* im);
     float rnd01();
 
     const ScoreSnapshot* snap = nullptr;
@@ -64,9 +65,9 @@ private:
     uint32_t rng = 2463534242u;
 
     std::array<State, maxStates> states {};
-    std::array<float, fftSize> reL {}, imL {}, reR {}, imR {}, window {}, trig {};
-    std::array<uint16_t, fftSize> rev {};
-    std::array<float, fftSize / 2> tilt {};
+    Stft cfg;
+    std::array<float, Stft::maxN> reL {}, imL {}, reR {}, imR {};
+    std::array<float, Stft::maxN / 2> tilt {};
     std::array<float, ringSize> accL {}, accR {};
     int writeIdx = 0, readIdx = 0;
 };

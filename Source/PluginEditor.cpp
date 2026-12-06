@@ -5,11 +5,12 @@ using namespace upic::ui;
 UpicEditor::~UpicEditor() { setLookAndFeel(nullptr); }
 
 UpicEditor::UpicEditor(UpicProcessor& p)
-    : AudioProcessorEditor(&p), proc(p), bar(p), canvas(p), envPanel(p.apvts)
+    : AudioProcessorEditor(&p), proc(p), bar(p), canvas(p), envPanel(p.apvts), filterPanel(p.apvts)
 {
     addAndMakeVisible(bar);
     addAndMakeVisible(canvas);
     addAndMakeVisible(envPanel);
+    addAndMakeVisible(filterPanel);
 
     bar.onPageSelected = [this](int i) { selectPage(i); };
     bar.onGhostChanged = [this] { canvas.setShowGhost(bar.ghostEnabled()); };
@@ -88,9 +89,9 @@ void UpicEditor::showWaveMenu()
     juce::PopupMenu menu;
     for (const auto& grp : groups)
     {
-        menu.addSectionHeader(grp.title);
+        menu.addSectionHeader(juce::String(grp.title).toLowerCase());
         for (int w : grp.items)
-            menu.addItem(w + 1, prm->getText(prm->convertTo0to1((float) w), 16), true, w == current);
+            menu.addItem(w + 1, prm->getText(prm->convertTo0to1((float) w), 16).toLowerCase(), true, w == current);
     }
 
     menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&waveButton).withMinimumWidth(waveButton.getWidth()),
@@ -146,6 +147,7 @@ void UpicEditor::resized()
         phaseBox->setBounds(row);
     }
     tableEditor.setBounds(w0.getX() + 10, w0.getY() + 96, w0.getWidth() - 20, juce::jmax(36, w0.getHeight() - 108));
+    filterPanel.setBounds(wellRect(1).withTrimmedTop(28).reduced(10, 6));
     envPanel.setBounds(wellRect(2).withTrimmedTop(26).reduced(10, 6));
     auto w3 = wellRect(3).withTrimmedTop(28).reduced(10, 6);
     const int fw = w3.getWidth() / 4;
@@ -159,7 +161,7 @@ void UpicEditor::paint(juce::Graphics& g)
     g.fillAll(col::chassis);
 
     // Console wells. Controls arrive with the synth engines in milestone 3.
-    static const char* titles[] = { "OSCILLATOR", "FILTER", "ENVELOPES", "MODULATION" };
+    static const char* titles[] = { "OSCILLATOR", "SPECTRAL FILTER", "ENVELOPES", "MODULATION" };
     for (int i = 0; i < 4; ++i)
     {
         auto well = wellRect(i);
@@ -168,8 +170,8 @@ void UpicEditor::paint(juce::Graphics& g)
         g.setColour(col::hairline);
         g.drawRect(well, 1);
         g.setColour(col::textDim);
-        g.setFont(mono(10.0f));
-        g.drawText(titles[i], well.removeFromTop(24).reduced(10, 0), juce::Justification::centredLeft, false);
+        g.setFont(mono(11.5f));
+        g.drawText(juce::String(titles[i]).toLowerCase(), well.removeFromTop(24).reduced(10, 0), juce::Justification::centredLeft, false);
     }
 }
 
