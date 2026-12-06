@@ -65,6 +65,43 @@ std::vector<ArcPoint> simplify(const std::vector<ArcPoint>& in, float epsilon)
     return out;
 }
 
+std::vector<std::vector<ArcPoint>> splitMonotonic(const std::vector<ArcPoint>& in, float tol)
+{
+    std::vector<std::vector<ArcPoint>> runs;
+    if (in.size() < 2)
+        return runs;
+
+    std::vector<ArcPoint> cur { in.front() };
+    int dir = 0;   // +1 forward in time, -1 backward, 0 not yet known
+    for (size_t i = 1; i < in.size(); ++i)
+    {
+        const float dt = in[i].timeNorm - in[i - 1].timeNorm;
+        const int d = dt > tol ? 1 : (dt < -tol ? -1 : 0);
+
+        if (d != 0 && dir != 0 && d != dir)
+        {
+            runs.push_back(cur);
+            cur = { in[i - 1] };           // the turning point belongs to both pieces
+            dir = d;
+        }
+        else if (d != 0 && dir == 0)
+            dir = d;
+        cur.push_back(in[i]);
+    }
+    runs.push_back(cur);
+
+    // backwards pieces: reverse; then make every piece time-ordered
+    std::vector<std::vector<ArcPoint>> out;
+    for (auto& r : runs)
+    {
+        if (r.size() < 2) continue;
+        if (r.front().timeNorm > r.back().timeNorm) std::reverse(r.begin(), r.end());
+        std::stable_sort(r.begin(), r.end(), [](const ArcPoint& a, const ArcPoint& b) { return a.timeNorm < b.timeNorm; });
+        out.push_back(std::move(r));
+    }
+    return out;
+}
+
 ScoreSnapshot* ScoreDocument::makeSnapshot() const
 {
     auto* snap = new ScoreSnapshot();
@@ -81,7 +118,7 @@ ScoreSnapshot* ScoreDocument::makeSnapshot() const
     return snap;
 }
 
-int ScoreDocument::addArc(int page, std::vector<ArcPoint> points)
+int ScoreDocument::addArc(int page, std::vector<ArcPoint> points, int group)
 {
     if (points.size() < 2)
         return -1;
@@ -89,19 +126,33 @@ int ScoreDocument::addArc(int page, std::vector<ArcPoint> points)
     Arc a;
     a.id = nextId++;
     a.pageIndex = page;
+    a.group = group;
     a.points = std::move(points);
     pages[(size_t) page].push_back(std::move(a));
     return pages[(size_t) page].back().id;
 }
 
+int ScoreDocument::groupOf(int arcId) const
+{
+    for (const auto& page : pages)
+        for (const auto& a : page)
+            if (a.id == arcId) return a.group;
+    return 0;
+}
+
 bool ScoreDocument::removeArc(int arcId)
 {
+    const int g = groupOf(arcId);
+    bool removed = false;
     for (auto& page : pages)
     {
-        auto it = std::find_if(page.begin(), page.end(), [=](const Arc& a) { return a.id == arcId; });
-        if (it != page.end()) { page.erase(it); return true; }
+        const auto before = page.size();
+        page.erase(std::remove_if(page.begin(), page.end(),
+                                  [=](const Arc& a) { return a.id == arcId || (g != 0 && a.group == g); }),
+                   page.end());
+        removed |= page.size() != before;
     }
-    return false;
+    return removed;
 }
 
 void ScoreDocument::clearPage(int page) { pages[(size_t) page].clear(); }
@@ -109,8 +160,15 @@ void ScoreDocument::copyPage(int page)  { clipboard = pages[(size_t) page]; }
 
 void ScoreDocument::pastePage(int page)
 {
+    std::vector<std::pair<int, int>> remap;   // old group -> new group
     for (auto a : clipboard)
     {
+        if (a.group != 0)
+        {
+            auto it = std::find_if(remap.begin(), remap.end(), [&](auto& m) { return m.first == a.group; });
+            if (it == remap.end()) { remap.push_back({ a.group, nextGroup++ }); it = remap.end() - 1; }
+            a.group = it->second;
+        }
         a.id = nextId++;
         a.pageIndex = page;
         pages[(size_t) page].push_back(std::move(a));

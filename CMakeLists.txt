@@ -42,6 +42,10 @@ target_sources(UPICNative PRIVATE
   Source/PluginEditor.cpp
   Source/Model/ScoreDocument.cpp
   Source/DSP/VoiceManager.cpp
+  Source/DSP/Wavetable.cpp
+  Source/DSP/SketchEngine.cpp
+  Source/DSP/GlitchFX.cpp
+  Source/DSP/MasterFX.cpp
   Source/UI/DraftingCanvas.cpp
   Source/UI/PageSwitcherBar.cpp)
 

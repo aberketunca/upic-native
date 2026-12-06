@@ -17,6 +17,7 @@ struct Arc
 {
     int id = 0;
     int pageIndex = 0;
+    int group = 0;          // strokes that double back in time are stored as several arcs sharing a group
     std::vector<ArcPoint> points;
     float pan = 0.0f;
     float gain = 1.0f;
@@ -51,12 +52,19 @@ struct ScoreSnapshot
     std::vector<SnapshotArc> arcs;
 };
 
+// Splits a hand-drawn stroke wherever it reverses direction in time, so each
+// piece is a function of time. Backwards pieces are reversed. A "C" becomes
+// two arcs that sound together.
+std::vector<std::vector<ArcPoint>> splitMonotonic(const std::vector<ArcPoint>& stroke, float tolerance = 0.003f);
+
 class ScoreDocument
 {
 public:
     ScoreSnapshot* makeSnapshot() const;
 
-    int addArc(int page, std::vector<ArcPoint> points);
+    int addArc(int page, std::vector<ArcPoint> points, int group = 0);
+    int newGroup() { return nextGroup++; }
+    int groupOf(int arcId) const;
     bool removeArc(int arcId);
     void clearPage(int page);
     void copyPage(int page);
@@ -74,5 +82,6 @@ private:
     std::array<std::vector<Arc>, numPages> pages;
     std::vector<Arc> clipboard;
     int nextId = 1;
+    int nextGroup = 1;
 };
 }

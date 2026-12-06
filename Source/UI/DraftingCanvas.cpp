@@ -123,18 +123,19 @@ void DraftingCanvas::mouseDrag(const juce::MouseEvent& e)
 
     if (tool == Tool::Select)
     {
-        if (auto it = std::find_if(proc.score.arcs(page).begin(), proc.score.arcs(page).end(),
-                                   [this](const Arc& a) { return a.id == selectedArc; });
-            it != proc.score.arcs(page).end())
+        if (selectedArc >= 0)
         {
             const auto n = toNorm(e.position);
             const float dt = n.x - lastNorm.x;
             const float ratio = freqFromY(n.y) / freqFromY(lastNorm.y);
-            for (auto& pt : it->points)
-            {
-                pt.timeNorm = juce::jlimit(0.0f, 1.0f, pt.timeNorm + dt);
-                pt.freqHz = juce::jlimit(minFreqHz, maxFreqHz, pt.freqHz * ratio);
-            }
+            const int group = proc.score.groupOf(selectedArc);
+            for (auto& arc : proc.score.arcs(page))
+                if (arc.id == selectedArc || (group != 0 && arc.group == group))
+                    for (auto& pt : arc.points)
+                    {
+                        pt.timeNorm = juce::jlimit(0.0f, 1.0f, pt.timeNorm + dt);
+                        pt.freqHz = juce::jlimit(minFreqHz, maxFreqHz, pt.freqHz * ratio);
+                    }
             lastNorm = n;
         }
         repaint();
@@ -152,7 +153,6 @@ void DraftingCanvas::mouseDrag(const juce::MouseEvent& e)
     }
     else
     {
-        p.timeNorm = std::max(p.timeNorm, stroke.back().timeNorm);   // arcs only run forward in time
         stroke.push_back(p);
     }
     repaint();
@@ -171,9 +171,15 @@ void DraftingCanvas::commitStroke()
     if (stroke.size() >= 2)
     {
         auto pts = lineMode ? stroke : simplify(stroke, 0.0025f);
-        std::stable_sort(pts.begin(), pts.end(),
-                         [](const ArcPoint& a, const ArcPoint& b) { return a.timeNorm < b.timeNorm; });
-        selectedArc = proc.score.addArc(page, std::move(pts));
+        auto pieces = splitMonotonic(pts);
+        // pieces of one stroke share a group so they select, move and delete together
+        const int group = pieces.size() > 1 ? proc.score.newGroup() : 0;
+        selectedArc = -1;
+        for (auto& piece : pieces)
+        {
+            const int id = proc.score.addArc(page, std::move(piece), group);
+            if (selectedArc < 0) selectedArc = id;
+        }
         proc.publishScore();
     }
     stroke.clear();
@@ -245,8 +251,9 @@ void DraftingCanvas::paint(juce::Graphics& g)
                 for (const auto& a : proc.score.arcs(p))
                     drawArc(g, a, col::ghost, 1.0f);
 
+    const int selGroup = selectedArc >= 0 ? proc.score.groupOf(selectedArc) : 0;
     for (const auto& a : proc.score.arcs(page))
-        drawArc(g, a, a.id == selectedArc ? col::orange : col::ink, 1.5f);
+        drawArc(g, a, (a.id == selectedArc || (selGroup != 0 && a.group == selGroup)) ? col::orange : col::ink, 1.5f);
 
     if (stroke.size() >= 2)
     {

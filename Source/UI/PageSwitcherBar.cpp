@@ -4,6 +4,7 @@ namespace upic::ui
 {
 PageSwitcherBar::PageSwitcherBar(UpicProcessor& p)
     : proc(p),
+      outKnob(*p.apvts.getParameter("outGain"), [](float v) { return juce::String(v, 0); }),
       bpmBox(*p.apvts.getParameter("bpm"), "BPM", "", 0),
       durationBox(*p.apvts.getParameter("bars"), "BARS", "", 0),
       loopAtt(*p.apvts.getParameter("loop"), loopButton),
@@ -12,7 +13,7 @@ PageSwitcherBar::PageSwitcherBar(UpicProcessor& p)
 {
     for (auto* c : std::initializer_list<juce::Component*> { &playButton, &stopButton, &loopButton, &hostSyncButton,
                                                               &allPagesButton, &ghostButton, &copyButton, &pasteButton,
-                                                              &clearButton, &bpmBox, &durationBox })
+                                                              &clearButton, &bpmBox, &durationBox, &outKnob })
         addAndMakeVisible(c);
 
     playButton.onClick = [this] { proc.commands.push({ Command::Type::Play, 0.0f }); };
@@ -55,24 +56,26 @@ void PageSwitcherBar::resized()
     auto r = getLocalBounds().reduced(8, 7);
     auto place = [&r](juce::Component& c, int w) { c.setBounds(r.removeFromLeft(w)); r.removeFromLeft(4); };
 
-    place(playButton, 52);
-    place(stopButton, 52);
-    place(loopButton, 52);
+    place(outKnob, 34);
     r.removeFromLeft(4);
-    place(bpmBox, 96);
-    place(durationBox, 96);
-    place(hostSyncButton, 84);
-    r.removeFromLeft(12);
+    place(playButton, 46);
+    place(stopButton, 46);
+    place(loopButton, 46);
+    r.removeFromLeft(4);
+    place(bpmBox, 92);
+    place(durationBox, 92);
+    place(hostSyncButton, 78);
+    r.removeFromLeft(10);
 
-    for (auto& t : tabs) place(*t, 28);
-    r.removeFromLeft(8);
-    place(allPagesButton, 84);
-    place(ghostButton, 56);
+    for (auto& t : tabs) place(*t, 26);
+    r.removeFromLeft(6);
+    place(allPagesButton, 82);
+    place(ghostButton, 54);
 
     // utilities pinned to the right edge
     for (auto* b : { &clearButton, &pasteButton, &copyButton })
     {
-        b->setBounds(r.removeFromRight(56));
+        b->setBounds(r.removeFromRight(52));
         r.removeFromRight(4);
     }
 }

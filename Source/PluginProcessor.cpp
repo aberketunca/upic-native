@@ -15,7 +15,26 @@ juce::AudioProcessorValueTreeState::ParameterLayout UpicProcessor::createLayout(
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "outGain", 1 }, "Output Gain",
                                                 NormalisableRange<float>(-36.0f, 12.0f, 0.1f), 0.0f));
     l.add(std::make_unique<AudioParameterChoice>(ParameterID { "wave", 1 }, "Waveform",
-                                                 StringArray { "SINE", "TRI", "SAW", "SQUARE", "PULSE 25", "PULSE 12", "ORGAN", "FOLD" }, 0));
+                                                 StringArray { "SINE", "TRI", "SAW", "SQUARE", "PULSE 25", "PULSE 12", "ORGAN", "FOLD", "TABLE", "NOISE",
+                                                                  "SPECTRAL", "BELL", "FM", "RING", "CLOUD",
+                                                                  "SK SINE", "SK SQUARE", "SK PULSE", "SK SAW", "SK NOISE", "SK TRI",
+                                                                  "SK MOOG", "SK JUNO", "SK DX7", "SK VOX", "SK EPIANO", "SK PAD",
+                                                                  "SK SSAW", "SK 303", "SK CHOIR", "SK CLAV" },
+                                                 upic::VoiceManager::numWaves));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "harm", 1 }, "Harmonics",
+                                                NormalisableRange<float>(0.0f, 32.0f, 1.0f), 4.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "roll", 1 }, "Rolloff",
+                                                NormalisableRange<float>(0.0f, 4.0f, 0.1f), 1.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "phase", 1 }, "Phase Scatter",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 30.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "chorus", 1 }, "Chorus",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 30.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "reverb", 1 }, "Reverb",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 35.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "drift", 1 }, "Drift",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 25.0f));
+    l.add(std::make_unique<AudioParameterFloat>(ParameterID { "chop", 1 }, "Chop",
+                                                NormalisableRange<float>(0.0f, 100.0f, 1.0f), 0.0f));
     auto time = [](float lo, float hi, float) { return NormalisableRange<float>(lo, hi, 0.001f, 0.35f); };
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "attack", 1 },  "Attack",  time(0.002f, 4.0f, 0), 0.01f));
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "decay", 1 },   "Decay",   time(0.002f, 4.0f, 0), 0.2f));
@@ -39,7 +58,29 @@ UpicProcessor::UpicProcessor()
     decayParam    = apvts.getRawParameterValue("decay");
     sustainParam  = apvts.getRawParameterValue("sustain");
     releaseParam  = apvts.getRawParameterValue("release");
+    harmParam     = apvts.getRawParameterValue("harm");
+    rollParam     = apvts.getRawParameterValue("roll");
+    phaseParam    = apvts.getRawParameterValue("phase");
+    chorusParam   = apvts.getRawParameterValue("chorus");
+    reverbParam   = apvts.getRawParameterValue("reverb");
+    driftParam    = apvts.getRawParameterValue("drift");
+    chopParam     = apvts.getRawParameterValue("chop");
     for (auto& r : retired) r.store(nullptr);
+    for (auto& m : sharedMips) m.store(0.0f);
+    upic::fillPreset(0, tableRaw.data());
+    setWavetable(tableRaw.data());
+}
+
+void UpicProcessor::setWavetable(const float* raw)
+{
+    std::copy(raw, raw + upic::wtSize, tableRaw.begin());
+    std::array<float, upic::wtLevels * upic::wtSize> mips;
+    upic::buildMips(raw, mips.data());
+
+    tableVersion.fetch_add(1);                       // odd: write in progress
+    for (size_t i = 0; i < mips.size(); ++i)
+        sharedMips[i].store(mips[i], std::memory_order_relaxed);
+    tableVersion.fetch_add(1);                       // even: stable
 }
 
 UpicProcessor::~UpicProcessor()
@@ -71,6 +112,11 @@ void UpicProcessor::prepareToPlay(double sr, int)
 {
     sampleRate = sr;
     voices.prepare(sr);
+    sketch.prepare(sr);
+    sketch.setSnapshot(currentSnap);
+    glitch.prepare(sr);
+    chorus.prepare(sr);
+    reverb.prepare(sr);
     voices.setSnapshot(currentSnap);
 }
 
@@ -99,6 +145,7 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         auto* old = currentSnap;
         currentSnap = fresh;
         voices.setSnapshot(currentSnap);
+        sketch.setSnapshot(currentSnap);
         if (old != nullptr)
         {
             bool stored = false;
@@ -108,6 +155,21 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
                 if (r.compare_exchange_strong(expected, old)) { stored = true; break; }
             }
             if (! stored) pendingLeak = old;   // never delete on the audio thread
+        }
+    }
+
+    {
+        const auto v1 = tableVersion.load();
+        if ((v1 & 1u) == 0 && v1 != localVersion)
+        {
+            std::array<float, upic::wtLevels * upic::wtSize> tmp;
+            for (size_t i = 0; i < tmp.size(); ++i) tmp[i] = sharedMips[i].load(std::memory_order_relaxed);
+            if (tableVersion.load() == v1)
+            {
+                localMips = tmp;
+                localVersion = v1;
+                haveTable = true;
+            }
         }
     }
 
@@ -134,11 +196,34 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
 
     if (buffer.getNumChannels() >= 2)
     {
-        const upic::VoiceManager::Envelope env { attackParam->load(), decayParam->load(),
-                                                 sustainParam->load(), releaseParam->load() };
-        voices.render(isPlaying, positionSeconds, duration, (int) waveParam->load(), env,
-                      allPagesParam->load() > 0.5f, activePage.load(std::memory_order_relaxed),
-                      buffer.getWritePointer(0), buffer.getWritePointer(1), n);
+        upic::VoiceManager::Params vp;
+        vp.wave = (int) waveParam->load();
+        vp.env = { attackParam->load(), decayParam->load(), sustainParam->load(), releaseParam->load() };
+        vp.mips = haveTable ? localMips.data() : nullptr;
+        vp.allPages = allPagesParam->load() > 0.5f;
+        vp.activePage = activePage.load(std::memory_order_relaxed);
+        vp.drift = driftParam->load() * 0.01f;
+
+        auto* left = buffer.getWritePointer(0);
+        auto* right = buffer.getWritePointer(1);
+        const int wave = vp.wave;
+        const bool useSketch = wave >= upic::VoiceManager::numWaves;
+        vp.wave = useSketch ? 0 : wave;
+        voices.render(isPlaying && ! useSketch, positionSeconds, duration, vp, left, right, n);
+
+        upic::SketchEngine::Params sp;
+        sp.timbre = juce::jlimit(0, upic::SketchEngine::numTimbres - 1, wave - upic::VoiceManager::numWaves);
+        sp.env = vp.env;
+        sp.harmonics = (int) harmParam->load();
+        sp.rolloff = rollParam->load();
+        sp.phaseRandom = phaseParam->load() * 0.01f;
+        sp.drift = vp.drift;
+        sp.allPages = vp.allPages;
+        sp.activePage = vp.activePage;
+        sketch.process(isPlaying && useSketch, positionSeconds, duration, sp, left, right, n);
+        glitch.process(left, right, n, chopParam->load() * 0.01f);
+        chorus.process(left, right, n, chorusParam->load() * 0.01f);
+        reverb.process(left, right, n, reverbParam->load() * 0.01f);
 
         const float g = juce::Decibels::decibelsToGain(outGainParam->load());
         for (int ch = 0; ch < 2; ++ch)
@@ -171,6 +256,8 @@ juce::AudioProcessorEditor* UpicProcessor::createEditor() { return new UpicEdito
 
 void UpicProcessor::getStateInformation(juce::MemoryBlock& dest)
 {
+    juce::MemoryBlock tbl(tableRaw.data(), sizeof(float) * tableRaw.size());
+    apvts.state.setProperty("wavetable", tbl.toBase64Encoding(), nullptr);
     if (auto xml = apvts.copyState().createXml())
         copyXmlToBinary(*xml, dest);
 }
@@ -179,7 +266,13 @@ void UpicProcessor::setStateInformation(const void* data, int size)
 {
     if (auto xml = getXmlFromBinary(data, size))
         if (xml->hasTagName(apvts.state.getType()))
+        {
             apvts.replaceState(juce::ValueTree::fromXml(*xml));
+            juce::MemoryBlock tbl;
+            if (tbl.fromBase64Encoding(apvts.state.getProperty("wavetable").toString())
+                && tbl.getSize() == sizeof(float) * upic::wtSize)
+                setWavetable(static_cast<const float*>(tbl.getData()));
+        }
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new UpicProcessor(); }

@@ -2,6 +2,10 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "Model/ScoreDocument.h"
 #include "DSP/VoiceManager.h"
+#include "DSP/SketchEngine.h"
+#include "DSP/GlitchFX.h"
+#include "DSP/MasterFX.h"
+#include "DSP/Wavetable.h"
 
 namespace upic
 {
@@ -47,6 +51,10 @@ public:
     // Message thread: send the current score to the audio thread.
     void publishScore();
 
+    // Message thread: replace the drawn wavetable (wtSize samples).
+    void setWavetable(const float* raw);
+    const std::array<float, upic::wtSize>& wavetableRaw() const { return tableRaw; }
+
     void prepareToPlay(double sampleRate, int blockSize) override;
     void releaseResources() override {}
     bool isBusesLayoutSupported(const BusesLayout&) const override;
@@ -91,6 +99,26 @@ private:
     upic::ScoreSnapshot* currentSnap = nullptr;
     void collectRetired();
     upic::VoiceManager voices;
+    upic::SketchEngine sketch;
+    upic::GlitchFX glitch;
+    upic::Chorus chorus;
+    upic::FDNReverb reverb;
+
+    // Wavetable hand-off: UI writes shared mips under a version counter (odd = writing),
+    // audio copies into localMips when it sees a new even version.
+    std::array<float, upic::wtSize> tableRaw {};
+    std::array<std::atomic<float>, upic::wtLevels * upic::wtSize> sharedMips;
+    std::atomic<uint32_t> tableVersion { 0 };
+    std::array<float, upic::wtLevels * upic::wtSize> localMips {};
+    uint32_t localVersion = 0;
+    bool haveTable = false;
+    std::atomic<float>* harmParam = nullptr;
+    std::atomic<float>* rollParam = nullptr;
+    std::atomic<float>* phaseParam = nullptr;
+    std::atomic<float>* chorusParam = nullptr;
+    std::atomic<float>* reverbParam = nullptr;
+    std::atomic<float>* driftParam = nullptr;
+    std::atomic<float>* chopParam = nullptr;
     upic::ScoreSnapshot* pendingLeak = nullptr;
 
     std::atomic<float>* attackParam = nullptr;

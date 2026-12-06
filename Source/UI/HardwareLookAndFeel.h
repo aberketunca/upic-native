@@ -30,6 +30,29 @@ inline juce::Font mono(float height, bool bold = false)
     return juce::Font(juce::FontOptions(name, height, bold ? juce::Font::bold : juce::Font::plain));
 }
 
+// Dark flat styling for popup menus and text fields; the custom controls draw themselves.
+class HardwareLookAndFeel : public juce::LookAndFeel_V4
+{
+public:
+    HardwareLookAndFeel()
+    {
+        setColour(juce::PopupMenu::backgroundColourId, col::chassis);
+        setColour(juce::PopupMenu::textColourId, col::text);
+        setColour(juce::PopupMenu::headerTextColourId, col::textDim);
+        setColour(juce::PopupMenu::highlightedBackgroundColourId, col::hairline);
+        setColour(juce::PopupMenu::highlightedTextColourId, col::ink);
+    }
+
+    juce::Font getPopupMenuFont() override { return mono(12.0f); }
+
+    void drawPopupMenuBackground(juce::Graphics& g, int w, int h) override
+    {
+        g.fillAll(col::chassis);
+        g.setColour(col::hairline);
+        g.drawRect(0, 0, w, h, 1);
+    }
+};
+
 // Flat rectangular key. Active state is marked by a 2px orange bar and brighter
 // ink rather than a fill, closer to a printed panel legend than a web button.
 class FlatButton : public juce::Button
@@ -62,6 +85,73 @@ public:
         g.setFont(mono(11.0f, on));
         g.drawText(getButtonText(), getLocalBounds(), juce::Justification::centred, false);
     }
+};
+
+// Small flat rotary: thin ring, one pointer, 270 degree sweep. Drag vertically,
+// double-click to reset. The value shows inside the ring while it is in use.
+class Knob : public juce::Component
+{
+public:
+    Knob(juce::RangedAudioParameter& p, std::function<juce::String(float)> fmt)
+        : param(p), format(std::move(fmt)), attachment(p, [this](float) { repaint(); }, nullptr)
+    {
+        attachment.sendInitialUpdate();
+        setMouseCursor(juce::MouseCursor::UpDownResizeCursor);
+    }
+
+    void paint(juce::Graphics& g) override
+    {
+        auto r = getLocalBounds().toFloat().reduced(3.0f);
+        const float d = juce::jmin(r.getWidth(), r.getHeight());
+        r = r.withSizeKeepingCentre(d, d);
+        const float a0 = juce::MathConstants<float>::pi * 1.25f, a1 = juce::MathConstants<float>::pi * 2.75f;
+        const float v = param.getValue();
+        const float ang = a0 + (a1 - a0) * v;
+
+        juce::Path track, fill;
+        track.addCentredArc(r.getCentreX(), r.getCentreY(), d * 0.5f, d * 0.5f, 0.0f, a0, a1, true);
+        fill.addCentredArc(r.getCentreX(), r.getCentreY(), d * 0.5f, d * 0.5f, 0.0f, a0, ang, true);
+        g.setColour(col::hairline);
+        g.strokePath(track, juce::PathStrokeType(2.0f));
+        g.setColour(col::ink);
+        g.strokePath(fill, juce::PathStrokeType(2.0f));
+
+        const bool showValue = isMouseOverOrDragging();
+        if (showValue)
+        {
+            g.setColour(col::text);
+            g.setFont(mono(8.5f));
+            g.drawText(format(param.convertFrom0to1(v)), r.toNearestInt(), juce::Justification::centred, false);
+        }
+        else
+        {
+            const auto c = r.getCentre();
+            const float s = std::sin(ang), co = std::cos(ang);
+            g.setColour(col::orange);
+            g.drawLine(c.x + co * d * 0.14f, c.y + s * d * 0.14f, c.x + co * d * 0.4f, c.y + s * d * 0.4f, 2.0f);
+        }
+    }
+
+    void mouseEnter(const juce::MouseEvent&) override { repaint(); }
+    void mouseExit(const juce::MouseEvent&) override { repaint(); }
+    void mouseDown(const juce::MouseEvent&) override { attachment.beginGesture(); start = param.getValue(); }
+    void mouseDrag(const juce::MouseEvent& e) override
+    {
+        const float scale = e.mods.isShiftDown() ? 800.0f : 160.0f;
+        attachment.setValueAsPartOfGesture(param.convertFrom0to1(
+            juce::jlimit(0.0f, 1.0f, start - (float) e.getDistanceFromDragStartY() / scale)));
+    }
+    void mouseUp(const juce::MouseEvent&) override { attachment.endGesture(); repaint(); }
+    void mouseDoubleClick(const juce::MouseEvent&) override
+    {
+        attachment.setValueAsCompleteGesture(param.convertFrom0to1(param.getDefaultValue()));
+    }
+
+private:
+    juce::RangedAudioParameter& param;
+    std::function<juce::String(float)> format;
+    float start = 0.0f;
+    juce::ParameterAttachment attachment;
 };
 
 // Labelled numeric field. Drag vertically to change it, or click and type a

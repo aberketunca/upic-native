@@ -26,6 +26,7 @@ private:
                ghostButton { "GHOST", true }, copyButton { "COPY" }, pasteButton { "PASTE" },
                clearButton { "CLEAR" };
     std::array<std::unique_ptr<FlatButton>, 8> tabs;
+    Knob outKnob;
     DragBox bpmBox, durationBox;
     juce::ButtonParameterAttachment loopAtt, hostAtt, allPagesAtt;
 
