@@ -72,7 +72,10 @@ public:
     upic::ScoreDocument score;      // owned by the message thread
     upic::CommandQueue commands;    // UI -> audio
 
-    float durationSecondsForUI() const { return durationParam->load(); }
+    float durationSecondsForUI() const { return (float) scoreSeconds(); }
+    float barsForUI() const { return barsParam->load(); }
+    double scoreSeconds() const;
+    float bpmForUI() const { return bpmParam->load(); }
 
     std::atomic<float> playheadNorm { 0.0f };
     std::atomic<bool>  playing { false };
@@ -90,6 +93,10 @@ private:
     upic::VoiceManager voices;
     upic::ScoreSnapshot* pendingLeak = nullptr;
 
+    std::atomic<float>* attackParam = nullptr;
+    std::atomic<float>* decayParam = nullptr;
+    std::atomic<float>* sustainParam = nullptr;
+    std::atomic<float>* releaseParam = nullptr;
     std::atomic<float>* waveParam = nullptr;
     std::atomic<float>* allPagesParam = nullptr;
     std::atomic<float>* outGainParam = nullptr;
@@ -98,7 +105,8 @@ private:
     double positionSeconds = 0.0;
     bool isPlaying = false;
 
-    std::atomic<float>* durationParam = nullptr;
+    std::atomic<float>* barsParam = nullptr;
+    double lastDuration = 0.0;
     std::atomic<float>* loopParam = nullptr;
     std::atomic<float>* hostSyncParam = nullptr;
     std::atomic<float>* bpmParam = nullptr;

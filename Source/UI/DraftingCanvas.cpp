@@ -209,7 +209,10 @@ void DraftingCanvas::timerCallback()
 {
     const float ph = proc.playheadNorm.load(std::memory_order_relaxed);
     const bool idleFade = cursorInside && juce::Time::getMillisecondCounter() - lastMoveMs < 1400;
-    if (! juce::approximatelyEqual(ph, lastPlayhead) || idleFade)
+    const float bpm = proc.bpmForUI(), dur = proc.barsForUI();
+    const bool gridChanged = ! juce::approximatelyEqual(bpm, lastBpm) || ! juce::approximatelyEqual(dur, lastDur);
+    lastBpm = bpm; lastDur = dur;
+    if (gridChanged || ! juce::approximatelyEqual(ph, lastPlayhead) || idleFade)
     {
         lastPlayhead = ph;
         repaint();
@@ -265,16 +268,17 @@ void DraftingCanvas::paint(juce::Graphics& g)
 void DraftingCanvas::drawGrid(juce::Graphics& g) const
 {
     const float w = (float) getWidth();
-    const float dur = proc.durationSecondsForUI();
-
-    // vertical time lines: pick a step that keeps them roughly 90px apart
-    const float steps[] = { 0.1f, 0.25f, 0.5f, 1.0f, 2.0f, 5.0f, 10.0f, 30.0f };
-    float step = steps[7];
-    for (float s : steps)
-        if (s / dur * w >= 90.0f) { step = s; break; }
-    g.setColour(col::hairline.withAlpha(0.35f));
-    for (float t = step; t < dur; t += step)
-        g.fillRect(t / dur * w, 0.0f, 1.0f, (float) getHeight());
+    // vertical time lines: one per beat, stronger per bar of four
+    const int beats = juce::roundToInt(proc.barsForUI()) * 4;
+    const float beatPx = w / (float) beats;
+    if (beatPx * 4.0f >= 14.0f)
+        for (int i = 1; i < beats; ++i)
+        {
+            const bool bar = (i % 4) == 0;
+            if (! bar && beatPx < 14.0f) continue;
+            g.setColour(col::hairline.withAlpha(bar ? 0.8f : 0.3f));
+            g.fillRect((float) i * beatPx, 0.0f, 1.0f, (float) getHeight());
+        }
 
     // horizontal pitch lines on every C; A4 gets a slightly stronger line
     g.setFont(mono(9.0f));

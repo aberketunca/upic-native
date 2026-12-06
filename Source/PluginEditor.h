@@ -2,6 +2,7 @@
 #include "PluginProcessor.h"
 #include "UI/DraftingCanvas.h"
 #include "UI/PageSwitcherBar.h"
+#include "UI/EnvelopePanel.h"
 
 class UpicEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
@@ -21,6 +22,8 @@ private:
     upic::ui::PageSwitcherBar bar;
     upic::ui::DraftingCanvas canvas;
     juce::Rectangle<int> consoleArea;
+    juce::Rectangle<int> wellRect(int i) const;
+    upic::ui::EnvelopePanel envPanel;
     upic::ui::FlatButton waveButton { "WAVE" };
     std::unique_ptr<juce::ParameterAttachment> waveAtt;
 };

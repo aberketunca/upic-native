@@ -64,7 +64,8 @@ public:
     }
 };
 
-// Labelled numeric field changed by dragging vertically. Double-click resets.
+// Labelled numeric field. Drag vertically to change it, or click and type a
+// value. Enter or focus loss commits, Escape cancels.
 class DragBox : public juce::Component
 {
 public:
@@ -74,6 +75,21 @@ public:
     {
         attachment.sendInitialUpdate();
         setMouseCursor(juce::MouseCursor::UpDownResizeCursor);
+
+        editor.setJustification(juce::Justification::centredRight);
+        editor.setFont(mono(12.0f));
+        editor.setInputRestrictions(6, "0123456789.");
+        editor.setColour(juce::TextEditor::backgroundColourId, col::page);
+        editor.setColour(juce::TextEditor::textColourId, col::ink);
+        editor.setColour(juce::TextEditor::highlightColourId, col::orange.withAlpha(0.5f));
+        editor.setColour(juce::TextEditor::outlineColourId, col::orange);
+        editor.setColour(juce::TextEditor::focusedOutlineColourId, col::orange);
+        editor.setColour(juce::CaretComponent::caretColourId, col::orange);
+        editor.setIndents(6, 0);
+        editor.onReturnKey = [this] { commit(); };
+        editor.onEscapeKey = [this] { cancel(); };
+        editor.onFocusLost = [this] { commit(); };
+        addChildComponent(editor);
     }
 
     void paint(juce::Graphics& g) override
@@ -88,36 +104,85 @@ public:
         g.setColour(col::textDim);
         g.setFont(mono(10.0f));
         g.drawText(label, inner, juce::Justification::centredLeft, false);
-        g.setColour(col::text);
-        g.setFont(mono(12.0f));
-        g.drawText(juce::String(param.convertFrom0to1(param.getValue()), dp) + unit, inner,
-                   juce::Justification::centredRight, false);
+        if (! editor.isVisible())
+        {
+            g.setColour(col::text);
+            g.setFont(mono(12.0f));
+            g.drawText(juce::String(param.convertFrom0to1(param.getValue()), dp) + unit, inner,
+                       juce::Justification::centredRight, false);
+        }
     }
+
+    void resized() override { editor.setBounds(getLocalBounds().reduced(1)); }
 
     void mouseDown(const juce::MouseEvent&) override
     {
         attachment.beginGesture();
         startValue = param.getValue();
+        dragged = false;
     }
 
     void mouseDrag(const juce::MouseEvent& e) override
     {
+        if (e.getDistanceFromDragStart() < 3 && ! dragged)
+            return;
+        dragged = true;
         const float scale = e.mods.isShiftDown() ? 1200.0f : 240.0f;
-        attachment.setValueAsPartOfGesture(juce::jlimit(0.0f, 1.0f, startValue - (float) e.getDistanceFromDragStartY() / scale));
+        attachment.setValueAsPartOfGesture(param.convertFrom0to1(
+            juce::jlimit(0.0f, 1.0f, startValue - (float) e.getDistanceFromDragStartY() / scale)));
     }
 
-    void mouseUp(const juce::MouseEvent&) override { attachment.endGesture(); }
-
-    void mouseDoubleClick(const juce::MouseEvent&) override
+    void mouseUp(const juce::MouseEvent&) override
     {
-        attachment.setValueAsCompleteGesture(param.getDefaultValue());
+        attachment.endGesture();
+        if (! dragged)
+            startEditing();
+    }
+
+    void mouseDoubleClick(const juce::MouseEvent& e) override
+    {
+        if (e.mods.isAltDown())
+            attachment.setValueAsCompleteGesture(param.convertFrom0to1(param.getDefaultValue()));
     }
 
 private:
+    void startEditing()
+    {
+        editor.setText(juce::String(param.convertFrom0to1(param.getValue()), dp), false);
+        editor.setVisible(true);
+        editor.grabKeyboardFocus();
+        editor.selectAll();
+        repaint();
+    }
+
+    void commit()
+    {
+        if (! editor.isVisible()) return;
+        const auto text = editor.getText();
+        finish();
+        if (text.isNotEmpty())
+        {
+            const auto range = param.getNormalisableRange();
+            attachment.setValueAsCompleteGesture(range.snapToLegalValue(range.convertFrom0to1(
+                range.convertTo0to1(text.getFloatValue()))));
+        }
+    }
+
+    void cancel() { finish(); }
+
+    void finish()
+    {
+        editor.setVisible(false);
+        if (auto* top = getTopLevelComponent()) top->grabKeyboardFocus();
+        repaint();
+    }
+
     juce::RangedAudioParameter& param;
     juce::String label, unit;
     int dp;
     float startValue = 0.0f;
+    bool dragged = false;
+    juce::TextEditor editor;
     juce::ParameterAttachment attachment;
 };
 }

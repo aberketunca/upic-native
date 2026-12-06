@@ -9,13 +9,15 @@ class VoiceManager
 {
 public:
     static constexpr int maxVoices = 32;
-    enum Wave { Sine, Triangle, Saw, Square };
+    enum Wave { Sine, Triangle, Saw, Square, Pulse25, Pulse12, Organ, Fold, numWaves };
+
+    struct Envelope { float attack = 0.01f, decay = 0.2f, sustain = 0.8f, release = 0.15f; };
 
     void prepare(double sampleRate);
     void setSnapshot(const ScoreSnapshot* s);
 
     // Adds into L/R. startSeconds is the playhead at the first sample.
-    void render(bool playing, double startSeconds, double durationSeconds, int wave,
+    void render(bool playing, double startSeconds, double durationSeconds, int wave, const Envelope& env,
                 bool allPages, int activePage, float* L, float* R, int numSamples);
 
 private:
@@ -26,13 +28,13 @@ private:
         const SnapshotArc* arc = nullptr;
         size_t seg = 0;
         double phase = 0.0;
-        float fade = 0.0f;
+        enum class Stage : uint8_t { Attack, Decay, Sustain, Release } stage = Stage::Attack;
+        float level = 0.0f;
         float lastFreq = 440.0f, lastAmp = 0.0f;
     };
 
     std::array<Voice, maxVoices> voices {};
     const ScoreSnapshot* snap = nullptr;
     double sr = 44100.0;
-    float fadeStep = 0.001f;
 };
 }

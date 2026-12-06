@@ -3,10 +3,11 @@
 using namespace upic::ui;
 
 UpicEditor::UpicEditor(UpicProcessor& p)
-    : AudioProcessorEditor(&p), proc(p), bar(p), canvas(p)
+    : AudioProcessorEditor(&p), proc(p), bar(p), canvas(p), envPanel(p.apvts)
 {
     addAndMakeVisible(bar);
     addAndMakeVisible(canvas);
+    addAndMakeVisible(envPanel);
 
     bar.onPageSelected = [this](int i) { selectPage(i); };
     bar.onGhostChanged = [this] { canvas.setShowGhost(bar.ghostEnabled()); };
@@ -21,8 +22,8 @@ UpicEditor::UpicEditor(UpicProcessor& p)
     waveButton.onClick = [this]
     {
         auto* prm = proc.apvts.getParameter("wave");
-        const int next = (juce::roundToInt(prm->convertFrom0to1(prm->getValue())) + 1) % 4;
-        waveAtt->setValueAsCompleteGesture(prm->convertTo0to1((float) next));
+        const int next = (juce::roundToInt(prm->convertFrom0to1(prm->getValue())) + 1) % upic::VoiceManager::numWaves;
+        waveAtt->setValueAsCompleteGesture((float) next);
     };
     waveAtt->sendInitialUpdate();
 
@@ -68,7 +69,9 @@ void UpicEditor::resized()
     bar.setBounds(r.removeFromTop(44));
     consoleArea = r.removeFromBottom(juce::roundToInt((float) r.getHeight() * 0.35f));
     canvas.setBounds(r);
-    waveButton.setBounds(consoleArea.reduced(6).getX() + 10, consoleArea.reduced(6).getY() + 34, 110, 26);
+    auto w0 = wellRect(0);
+    waveButton.setBounds(w0.getX() + 10, w0.getY() + 34, 124, 26);
+    envPanel.setBounds(wellRect(2).withTrimmedTop(26).reduced(10, 6));
 }
 
 void UpicEditor::paint(juce::Graphics& g)
@@ -77,13 +80,9 @@ void UpicEditor::paint(juce::Graphics& g)
 
     // Console wells. Controls arrive with the synth engines in milestone 3.
     static const char* titles[] = { "OSCILLATOR", "FILTER", "ENVELOPES", "MODULATION", "FX / MASTER" };
-    auto area = consoleArea.reduced(6, 6);
-    const int gap = 6;
-    const int w = (area.getWidth() - gap * 4) / 5;
     for (int i = 0; i < 5; ++i)
     {
-        auto well = area.removeFromLeft(w);
-        area.removeFromLeft(gap);
+        auto well = wellRect(i);
         g.setColour(col::well);
         g.fillRect(well);
         g.setColour(col::hairline);
@@ -92,5 +91,12 @@ void UpicEditor::paint(juce::Graphics& g)
         g.setFont(mono(10.0f));
         g.drawText(titles[i], well.removeFromTop(24).reduced(10, 0), juce::Justification::centredLeft, false);
     }
+}
 
+juce::Rectangle<int> UpicEditor::wellRect(int i) const
+{
+    auto area = consoleArea.reduced(6, 6);
+    const int gap = 6;
+    const int w = (area.getWidth() - gap * 4) / 5;
+    return { area.getX() + i * (w + gap), area.getY(), w, area.getHeight() };
 }

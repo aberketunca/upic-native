@@ -4,8 +4,8 @@ namespace upic::ui
 {
 PageSwitcherBar::PageSwitcherBar(UpicProcessor& p)
     : proc(p),
-      bpmBox(*p.apvts.getParameter("bpm"), "BPM", "", 1),
-      durationBox(*p.apvts.getParameter("duration"), "DUR", "s", 1),
+      bpmBox(*p.apvts.getParameter("bpm"), "BPM", "", 0),
+      durationBox(*p.apvts.getParameter("bars"), "BARS", "", 0),
       loopAtt(*p.apvts.getParameter("loop"), loopButton),
       hostAtt(*p.apvts.getParameter("hostSync"), hostSyncButton),
       allPagesAtt(*p.apvts.getParameter("allPages"), allPagesButton)
@@ -60,7 +60,7 @@ void PageSwitcherBar::resized()
     place(loopButton, 52);
     r.removeFromLeft(4);
     place(bpmBox, 96);
-    place(durationBox, 104);
+    place(durationBox, 96);
     place(hostSyncButton, 84);
     r.removeFromLeft(12);
 

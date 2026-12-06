@@ -50,7 +50,7 @@ private:
     juce::Point<float> cursorPos;
     bool cursorInside = false;
     juce::uint32 lastMoveMs = 0;
-    float lastPlayhead = 0.0f;
+    float lastPlayhead = 0.0f, lastBpm = 0.0f, lastDur = 0.0f;
 
     // floating tool strip
     struct Strip : public juce::Component
