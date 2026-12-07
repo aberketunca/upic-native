@@ -70,8 +70,9 @@ public:
         g.setColour(col::stroke);
         g.strokePath(fill, juce::PathStrokeType(2.0f));
         g.setColour(col::orange);
-        g.drawLine(c.x + std::cos(ang) * d * 0.15f, c.y + std::sin(ang) * d * 0.15f,
-                   c.x + std::cos(ang) * d * 0.4f, c.y + std::sin(ang) * d * 0.4f, 2.0f);
+        // arc angles run clockwise from 12 o'clock, so the pointer uses sin for x and -cos for y
+        g.drawLine(c.x + std::sin(ang) * d * 0.15f, c.y - std::cos(ang) * d * 0.15f,
+                   c.x + std::sin(ang) * d * 0.4f, c.y - std::cos(ang) * d * 0.4f, 2.0f);
     }
 
     void mouseDown(const juce::MouseEvent&) override { attachment.beginGesture(); start = param.getValue(); }

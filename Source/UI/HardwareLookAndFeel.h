@@ -127,9 +127,10 @@ public:
         else
         {
             const auto c = r.getCentre();
+            // addCentredArc measures angles clockwise from 12 o'clock, so the pointer must too
             const float s = std::sin(ang), co = std::cos(ang);
             g.setColour(col::orange);
-            g.drawLine(c.x + co * d * 0.14f, c.y + s * d * 0.14f, c.x + co * d * 0.4f, c.y + s * d * 0.4f, 2.0f);
+            g.drawLine(c.x + s * d * 0.14f, c.y - co * d * 0.14f, c.x + s * d * 0.4f, c.y - co * d * 0.4f, 2.0f);
         }
     }
 
