@@ -1,3 +1,3 @@
 file(REMOVE_RECURSE
-  "UPICNative_artefacts/Release/libUPIC Native_SharedCode.a"
+  "UPICNative_artefacts/Release/libUPIC_SharedCode.a"
 )

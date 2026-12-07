@@ -68,6 +68,7 @@ all: CMakeFiles/UPICNative_Standalone.dir/all
 all: CMakeFiles/UPICNative_AU.dir/all
 all: CMakeFiles/UPICNative_VST3.dir/all
 all: CMakeFiles/juce_vst3_helper.dir/all
+all: CMakeFiles/shine.dir/all
 all: _deps/juce-build/all
 .PHONY : all
 
@@ -77,6 +78,7 @@ codegen: CMakeFiles/UPICNative_Standalone.dir/codegen
 codegen: CMakeFiles/UPICNative_AU.dir/codegen
 codegen: CMakeFiles/UPICNative_VST3.dir/codegen
 codegen: CMakeFiles/juce_vst3_helper.dir/codegen
+codegen: CMakeFiles/shine.dir/codegen
 codegen: _deps/juce-build/codegen
 .PHONY : codegen
 
@@ -91,6 +93,7 @@ clean: CMakeFiles/UPICNative_Standalone.dir/clean
 clean: CMakeFiles/UPICNative_AU.dir/clean
 clean: CMakeFiles/UPICNative_VST3.dir/clean
 clean: CMakeFiles/juce_vst3_helper.dir/clean
+clean: CMakeFiles/shine.dir/clean
 clean: _deps/juce-build/clean
 .PHONY : clean
 
@@ -178,15 +181,15 @@ _deps/juce-build/modules/clean:
 # Target rules for target CMakeFiles/UPICNative.dir
 
 # All Build rule for target.
-CMakeFiles/UPICNative.dir/all:
+CMakeFiles/UPICNative.dir/all: CMakeFiles/shine.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 "Built target UPICNative"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32 "Built target UPICNative"
 .PHONY : CMakeFiles/UPICNative.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/UPICNative.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 30
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 49
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/UPICNative.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 0
 .PHONY : CMakeFiles/UPICNative.dir/rule
@@ -198,7 +201,7 @@ UPICNative: CMakeFiles/UPICNative.dir/rule
 # codegen rule for target.
 CMakeFiles/UPICNative.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 "Finished codegen for target UPICNative"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32 "Finished codegen for target UPICNative"
 .PHONY : CMakeFiles/UPICNative.dir/codegen
 
 # clean rule for target.
@@ -220,7 +223,7 @@ CMakeFiles/UPICNative_All.dir/all: CMakeFiles/UPICNative_VST3.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/UPICNative_All.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 71
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 90
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/UPICNative_All.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 0
 .PHONY : CMakeFiles/UPICNative_All.dir/rule
@@ -247,14 +250,15 @@ CMakeFiles/UPICNative_All.dir/clean:
 
 # All Build rule for target.
 CMakeFiles/UPICNative_Standalone.dir/all: CMakeFiles/UPICNative.dir/all
+CMakeFiles/UPICNative_Standalone.dir/all: CMakeFiles/shine.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_Standalone.dir/build.make CMakeFiles/UPICNative_Standalone.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_Standalone.dir/build.make CMakeFiles/UPICNative_Standalone.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=44,45,46,47,48,49,50,51,52,53,54,55,56 "Built target UPICNative_Standalone"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=46,47,48,49,50,51,52,53,54,55,56,57,58 "Built target UPICNative_Standalone"
 .PHONY : CMakeFiles/UPICNative_Standalone.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/UPICNative_Standalone.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 43
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 62
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/UPICNative_Standalone.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 0
 .PHONY : CMakeFiles/UPICNative_Standalone.dir/rule
@@ -266,7 +270,7 @@ UPICNative_Standalone: CMakeFiles/UPICNative_Standalone.dir/rule
 # codegen rule for target.
 CMakeFiles/UPICNative_Standalone.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_Standalone.dir/build.make CMakeFiles/UPICNative_Standalone.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=44,45,46,47,48,49,50,51,52,53,54,55,56 "Finished codegen for target UPICNative_Standalone"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=46,47,48,49,50,51,52,53,54,55,56,57,58 "Finished codegen for target UPICNative_Standalone"
 .PHONY : CMakeFiles/UPICNative_Standalone.dir/codegen
 
 # clean rule for target.
@@ -279,14 +283,15 @@ CMakeFiles/UPICNative_Standalone.dir/clean:
 
 # All Build rule for target.
 CMakeFiles/UPICNative_AU.dir/all: CMakeFiles/UPICNative.dir/all
+CMakeFiles/UPICNative_AU.dir/all: CMakeFiles/shine.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_AU.dir/build.make CMakeFiles/UPICNative_AU.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_AU.dir/build.make CMakeFiles/UPICNative_AU.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=31,32,33,34,35,36,37,38,39,40,41,42,43 "Built target UPICNative_AU"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=33,34,35,36,37,38,39,40,41,42,43,44,45 "Built target UPICNative_AU"
 .PHONY : CMakeFiles/UPICNative_AU.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/UPICNative_AU.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 43
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 62
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/UPICNative_AU.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 0
 .PHONY : CMakeFiles/UPICNative_AU.dir/rule
@@ -298,7 +303,7 @@ UPICNative_AU: CMakeFiles/UPICNative_AU.dir/rule
 # codegen rule for target.
 CMakeFiles/UPICNative_AU.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_AU.dir/build.make CMakeFiles/UPICNative_AU.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=31,32,33,34,35,36,37,38,39,40,41,42,43 "Finished codegen for target UPICNative_AU"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=33,34,35,36,37,38,39,40,41,42,43,44,45 "Finished codegen for target UPICNative_AU"
 .PHONY : CMakeFiles/UPICNative_AU.dir/codegen
 
 # clean rule for target.
@@ -312,14 +317,15 @@ CMakeFiles/UPICNative_AU.dir/clean:
 # All Build rule for target.
 CMakeFiles/UPICNative_VST3.dir/all: CMakeFiles/UPICNative.dir/all
 CMakeFiles/UPICNative_VST3.dir/all: CMakeFiles/juce_vst3_helper.dir/all
+CMakeFiles/UPICNative_VST3.dir/all: CMakeFiles/shine.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_VST3.dir/build.make CMakeFiles/UPICNative_VST3.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_VST3.dir/build.make CMakeFiles/UPICNative_VST3.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=57,58,59,60,61,62,63,64,65,66,67,68,69 "Built target UPICNative_VST3"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=59,60,61,62,63,64,65,66,67,68,69,70,71 "Built target UPICNative_VST3"
 .PHONY : CMakeFiles/UPICNative_VST3.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/UPICNative_VST3.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 45
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 64
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/UPICNative_VST3.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 0
 .PHONY : CMakeFiles/UPICNative_VST3.dir/rule
@@ -331,7 +337,7 @@ UPICNative_VST3: CMakeFiles/UPICNative_VST3.dir/rule
 # codegen rule for target.
 CMakeFiles/UPICNative_VST3.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative_VST3.dir/build.make CMakeFiles/UPICNative_VST3.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=57,58,59,60,61,62,63,64,65,66,67,68,69 "Finished codegen for target UPICNative_VST3"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=59,60,61,62,63,64,65,66,67,68,69,70,71 "Finished codegen for target UPICNative_VST3"
 .PHONY : CMakeFiles/UPICNative_VST3.dir/codegen
 
 # clean rule for target.
@@ -346,7 +352,7 @@ CMakeFiles/UPICNative_VST3.dir/clean:
 CMakeFiles/juce_vst3_helper.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/juce_vst3_helper.dir/build.make CMakeFiles/juce_vst3_helper.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/juce_vst3_helper.dir/build.make CMakeFiles/juce_vst3_helper.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=70,71 "Built target juce_vst3_helper"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=72,73 "Built target juce_vst3_helper"
 .PHONY : CMakeFiles/juce_vst3_helper.dir/all
 
 # Build rule for subdir invocation for target.
@@ -363,13 +369,45 @@ juce_vst3_helper: CMakeFiles/juce_vst3_helper.dir/rule
 # codegen rule for target.
 CMakeFiles/juce_vst3_helper.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/juce_vst3_helper.dir/build.make CMakeFiles/juce_vst3_helper.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=70,71 "Finished codegen for target juce_vst3_helper"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=72,73 "Finished codegen for target juce_vst3_helper"
 .PHONY : CMakeFiles/juce_vst3_helper.dir/codegen
 
 # clean rule for target.
 CMakeFiles/juce_vst3_helper.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/juce_vst3_helper.dir/build.make CMakeFiles/juce_vst3_helper.dir/clean
 .PHONY : CMakeFiles/juce_vst3_helper.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/shine.dir
+
+# All Build rule for target.
+CMakeFiles/shine.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90 "Built target shine"
+.PHONY : CMakeFiles/shine.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/shine.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 17
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/shine.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles 0
+.PHONY : CMakeFiles/shine.dir/rule
+
+# Convenience name for target.
+shine: CMakeFiles/shine.dir/rule
+.PHONY : shine
+
+# codegen rule for target.
+CMakeFiles/shine.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90 "Finished codegen for target shine"
+.PHONY : CMakeFiles/shine.dir/codegen
+
+# clean rule for target.
+CMakeFiles/shine.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/clean
+.PHONY : CMakeFiles/shine.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

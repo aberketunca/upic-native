@@ -1474,4 +1474,47 @@ CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o: \
   /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/../DSP/GlitchFX.h \
   /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/../DSP/MasterFX.h \
   /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/../DSP/SpectralFilter.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/../Recorder.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/midi_io/juce_MidiDevices.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/midi_io/juce_MidiMessageCollector.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/audio_io/juce_AudioIODevice.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/audio_io/juce_AudioIODeviceType.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/audio_io/juce_SystemAudioVolume.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/sources/juce_AudioSourcePlayer.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/sources/juce_AudioTransportSource.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormatReader.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormatWriter.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_MemoryMappedAudioFormatReader.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormatManager.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormatReaderSource.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioSubsectionReader.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/format/juce_BufferingAudioFormatReader.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_AiffAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_CoreAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_FlacAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_LAMEEncoderAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_MP3AudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_OggVorbisAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_WavAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/codecs/juce_WindowsMediaAudioFormat.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/sampler/juce_Sampler.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_AudioDeviceSelectorComponent.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_AudioThumbnailBase.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_AudioThumbnail.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_AudioThumbnailCache.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_AudioVisualiserComponent.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_KeyboardComponentBase.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_MidiKeyboardComponent.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_MPEKeyboardComponent.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_AudioAppComponent.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/gui/juce_BluetoothMidiDevicePairingDialogue.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/players/juce_SoundPlayer.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/players/juce_AudioProcessorPlayer.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/audio_cd/juce_AudioCDBurner.h \
+  /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/audio_cd/juce_AudioCDReader.h \
   /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/../DSP/Wavetable.h

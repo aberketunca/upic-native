@@ -4,6 +4,7 @@
 /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/UPICNative_AU.dir
 /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/UPICNative_VST3.dir
 /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/juce_vst3_helper.dir
+/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/shine.dir
 /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/edit_cache.dir
 /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/rebuild_cache.dir
 /Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles/list_install_components.dir

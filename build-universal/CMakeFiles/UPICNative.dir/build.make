@@ -72,10 +72,38 @@ include CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/codegen:
 .PHONY : CMakeFiles/UPICNative.dir/codegen
 
+CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o: CMakeFiles/UPICNative.dir/flags.make
+CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/MacWindowStyle.mm
+CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o -MF CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o.d -o CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/MacWindowStyle.mm
+
+CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/berke/Desktop/tapes/upic/upic-native/Source/MacWindowStyle.mm > CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.i
+
+CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/berke/Desktop/tapes/upic/upic-native/Source/MacWindowStyle.mm -o CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.s
+
+CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o: CMakeFiles/UPICNative.dir/flags.make
+CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/Recorder.cpp
+CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o -MF CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/Recorder.cpp
+
+CMakeFiles/UPICNative.dir/Source/Recorder.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/UPICNative.dir/Source/Recorder.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/berke/Desktop/tapes/upic/upic-native/Source/Recorder.cpp > CMakeFiles/UPICNative.dir/Source/Recorder.cpp.i
+
+CMakeFiles/UPICNative.dir/Source/Recorder.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/UPICNative.dir/Source/Recorder.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/berke/Desktop/tapes/upic/upic-native/Source/Recorder.cpp -o CMakeFiles/UPICNative.dir/Source/Recorder.cpp.s
+
 CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/PluginProcessor.cpp
 CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o -MF CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/PluginProcessor.cpp
 
 CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.i: cmake_force
@@ -89,7 +117,7 @@ CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/PluginEditor.cpp
 CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o -MF CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/PluginEditor.cpp
 
 CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.i: cmake_force
@@ -103,7 +131,7 @@ CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/Model/ScoreDocument.cpp
 CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o -MF CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/Model/ScoreDocument.cpp
 
 CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.i: cmake_force
@@ -117,7 +145,7 @@ CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/VoiceManager.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/VoiceManager.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.i: cmake_force
@@ -131,7 +159,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/Wavetable.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/Wavetable.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.i: cmake_force
@@ -145,7 +173,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/Stft.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/Stft.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.i: cmake_force
@@ -159,7 +187,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/SpectralFilter.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/SpectralFilter.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.i: cmake_force
@@ -173,7 +201,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/SketchEngine.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/SketchEngine.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.i: cmake_force
@@ -187,7 +215,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/GlitchFX.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/GlitchFX.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.i: cmake_force
@@ -201,7 +229,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/MasterFX.cpp
 CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o -MF CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/DSP/MasterFX.cpp
 
 CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.i: cmake_force
@@ -215,7 +243,7 @@ CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/DraftingCanvas.cpp
 CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o -MF CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/DraftingCanvas.cpp
 
 CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.i: cmake_force
@@ -229,7 +257,7 @@ CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/PageSwitcherBar.cpp
 CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o -MF CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o.d -o CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/Source/UI/PageSwitcherBar.cpp
 
 CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.i: cmake_force
@@ -243,7 +271,7 @@ CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.s: cmake_force
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.i: cmake_force
@@ -257,7 +285,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juc
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.i: cmake_force
@@ -271,7 +299,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juc
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.i: cmake_force
@@ -285,7 +313,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juc
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.i: cmake_force
@@ -299,7 +327,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_e
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.i: cmake_force
@@ -313,7 +341,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.i: cmake_force
@@ -327,7 +355,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphi
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building C object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building C object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.i: cmake_force
@@ -341,7 +369,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphi
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.i: cmake_force
@@ -355,7 +383,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphi
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_events/juce_events.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_events/juce_events.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.i: cmake_force
@@ -369,7 +397,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.m
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.i: cmake_force
@@ -383,7 +411,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_Compi
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_core/juce_core.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_core/juce_core.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.i: cmake_force
@@ -397,7 +425,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.s:
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.i: cmake_force
@@ -411,7 +439,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.i: cmake_force
@@ -425,7 +453,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_au
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.i: cmake_force
@@ -439,7 +467,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_aud
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.i: cmake_force
@@ -453,7 +481,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_a
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.i: cmake_force
@@ -467,7 +495,7 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_a
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o: CMakeFiles/UPICNative.dir/flags.make
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o: CMakeFiles/UPICNative.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building CXX object CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o -MF CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o.d -o CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o -c /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm
 
 CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.i: cmake_force
@@ -480,6 +508,8 @@ CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.s: c
 
 # Object files for target UPICNative
 UPICNative_OBJECTS = \
+"CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o" \
+"CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o" \
 "CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o" \
 "CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o" \
 "CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o" \
@@ -513,43 +543,45 @@ UPICNative_OBJECTS = \
 # External object files for target UPICNative
 UPICNative_EXTERNAL_OBJECTS =
 
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/build.make
-UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a: CMakeFiles/UPICNative.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Linking CXX static library \"UPICNative_artefacts/Release/libUPIC Native_SharedCode.a\""
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_events/juce_events.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_core/juce_core.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/build.make
+UPICNative_artefacts/Release/libUPIC_SharedCode.a: CMakeFiles/UPICNative.dir/link.txt
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Linking CXX static library UPICNative_artefacts/Release/libUPIC_SharedCode.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/UPICNative.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/UPICNative.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
-CMakeFiles/UPICNative.dir/build: UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a
+CMakeFiles/UPICNative.dir/build: UPICNative_artefacts/Release/libUPIC_SharedCode.a
 .PHONY : CMakeFiles/UPICNative.dir/build
 
 CMakeFiles/UPICNative.dir/clean:

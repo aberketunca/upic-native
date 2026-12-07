@@ -240,6 +240,19 @@ juce_vst3_helper/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/juce_vst3_helper.dir/build.make CMakeFiles/juce_vst3_helper.dir/build
 .PHONY : juce_vst3_helper/fast
 
+#=============================================================================
+# Target rules for targets named shine
+
+# Build rule for target.
+shine: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 shine
+.PHONY : shine
+
+# fast build rule for target.
+shine/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/build
+.PHONY : shine/fast
+
 Source/DSP/GlitchFX.o: Source/DSP/GlitchFX.cpp.o
 .PHONY : Source/DSP/GlitchFX.o
 
@@ -408,6 +421,30 @@ Source/DSP/Wavetable.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.s
 .PHONY : Source/DSP/Wavetable.cpp.s
 
+Source/MacWindowStyle.o: Source/MacWindowStyle.mm.o
+.PHONY : Source/MacWindowStyle.o
+
+# target to build an object file
+Source/MacWindowStyle.mm.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o
+.PHONY : Source/MacWindowStyle.mm.o
+
+Source/MacWindowStyle.i: Source/MacWindowStyle.mm.i
+.PHONY : Source/MacWindowStyle.i
+
+# target to preprocess a source file
+Source/MacWindowStyle.mm.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.i
+.PHONY : Source/MacWindowStyle.mm.i
+
+Source/MacWindowStyle.s: Source/MacWindowStyle.mm.s
+.PHONY : Source/MacWindowStyle.s
+
+# target to generate assembly for a file
+Source/MacWindowStyle.mm.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.s
+.PHONY : Source/MacWindowStyle.mm.s
+
 Source/Model/ScoreDocument.o: Source/Model/ScoreDocument.cpp.o
 .PHONY : Source/Model/ScoreDocument.o
 
@@ -479,6 +516,30 @@ Source/PluginProcessor.s: Source/PluginProcessor.cpp.s
 Source/PluginProcessor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.s
 .PHONY : Source/PluginProcessor.cpp.s
+
+Source/Recorder.o: Source/Recorder.cpp.o
+.PHONY : Source/Recorder.o
+
+# target to build an object file
+Source/Recorder.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o
+.PHONY : Source/Recorder.cpp.o
+
+Source/Recorder.i: Source/Recorder.cpp.i
+.PHONY : Source/Recorder.i
+
+# target to preprocess a source file
+Source/Recorder.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/Recorder.cpp.i
+.PHONY : Source/Recorder.cpp.i
+
+Source/Recorder.s: Source/Recorder.cpp.s
+.PHONY : Source/Recorder.s
+
+# target to generate assembly for a file
+Source/Recorder.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/Source/Recorder.cpp.s
+.PHONY : Source/Recorder.cpp.s
 
 Source/UI/DraftingCanvas.o: Source/UI/DraftingCanvas.cpp.o
 .PHONY : Source/UI/DraftingCanvas.o
@@ -1290,6 +1351,390 @@ build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/UPICNative.dir/build.make CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.s
 .PHONY : build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.s
 
+third_party/shine/bitstream.o: third_party/shine/bitstream.c.o
+.PHONY : third_party/shine/bitstream.o
+
+# target to build an object file
+third_party/shine/bitstream.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/bitstream.c.o
+.PHONY : third_party/shine/bitstream.c.o
+
+third_party/shine/bitstream.i: third_party/shine/bitstream.c.i
+.PHONY : third_party/shine/bitstream.i
+
+# target to preprocess a source file
+third_party/shine/bitstream.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/bitstream.c.i
+.PHONY : third_party/shine/bitstream.c.i
+
+third_party/shine/bitstream.s: third_party/shine/bitstream.c.s
+.PHONY : third_party/shine/bitstream.s
+
+# target to generate assembly for a file
+third_party/shine/bitstream.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/bitstream.c.s
+.PHONY : third_party/shine/bitstream.c.s
+
+third_party/shine/huffman.o: third_party/shine/huffman.c.o
+.PHONY : third_party/shine/huffman.o
+
+# target to build an object file
+third_party/shine/huffman.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/huffman.c.o
+.PHONY : third_party/shine/huffman.c.o
+
+third_party/shine/huffman.i: third_party/shine/huffman.c.i
+.PHONY : third_party/shine/huffman.i
+
+# target to preprocess a source file
+third_party/shine/huffman.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/huffman.c.i
+.PHONY : third_party/shine/huffman.c.i
+
+third_party/shine/huffman.s: third_party/shine/huffman.c.s
+.PHONY : third_party/shine/huffman.s
+
+# target to generate assembly for a file
+third_party/shine/huffman.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/huffman.c.s
+.PHONY : third_party/shine/huffman.c.s
+
+third_party/shine/info.o: third_party/shine/info.c.o
+.PHONY : third_party/shine/info.o
+
+# target to build an object file
+third_party/shine/info.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/info.c.o
+.PHONY : third_party/shine/info.c.o
+
+third_party/shine/info.i: third_party/shine/info.c.i
+.PHONY : third_party/shine/info.i
+
+# target to preprocess a source file
+third_party/shine/info.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/info.c.i
+.PHONY : third_party/shine/info.c.i
+
+third_party/shine/info.s: third_party/shine/info.c.s
+.PHONY : third_party/shine/info.s
+
+# target to generate assembly for a file
+third_party/shine/info.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/info.c.s
+.PHONY : third_party/shine/info.c.s
+
+third_party/shine/kernels.o: third_party/shine/kernels.c.o
+.PHONY : third_party/shine/kernels.o
+
+# target to build an object file
+third_party/shine/kernels.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels.c.o
+.PHONY : third_party/shine/kernels.c.o
+
+third_party/shine/kernels.i: third_party/shine/kernels.c.i
+.PHONY : third_party/shine/kernels.i
+
+# target to preprocess a source file
+third_party/shine/kernels.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels.c.i
+.PHONY : third_party/shine/kernels.c.i
+
+third_party/shine/kernels.s: third_party/shine/kernels.c.s
+.PHONY : third_party/shine/kernels.s
+
+# target to generate assembly for a file
+third_party/shine/kernels.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels.c.s
+.PHONY : third_party/shine/kernels.c.s
+
+third_party/shine/kernels_arm.o: third_party/shine/kernels_arm.c.o
+.PHONY : third_party/shine/kernels_arm.o
+
+# target to build an object file
+third_party/shine/kernels_arm.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels_arm.c.o
+.PHONY : third_party/shine/kernels_arm.c.o
+
+third_party/shine/kernels_arm.i: third_party/shine/kernels_arm.c.i
+.PHONY : third_party/shine/kernels_arm.i
+
+# target to preprocess a source file
+third_party/shine/kernels_arm.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels_arm.c.i
+.PHONY : third_party/shine/kernels_arm.c.i
+
+third_party/shine/kernels_arm.s: third_party/shine/kernels_arm.c.s
+.PHONY : third_party/shine/kernels_arm.s
+
+# target to generate assembly for a file
+third_party/shine/kernels_arm.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels_arm.c.s
+.PHONY : third_party/shine/kernels_arm.c.s
+
+third_party/shine/kernels_x86.o: third_party/shine/kernels_x86.c.o
+.PHONY : third_party/shine/kernels_x86.o
+
+# target to build an object file
+third_party/shine/kernels_x86.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels_x86.c.o
+.PHONY : third_party/shine/kernels_x86.c.o
+
+third_party/shine/kernels_x86.i: third_party/shine/kernels_x86.c.i
+.PHONY : third_party/shine/kernels_x86.i
+
+# target to preprocess a source file
+third_party/shine/kernels_x86.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels_x86.c.i
+.PHONY : third_party/shine/kernels_x86.c.i
+
+third_party/shine/kernels_x86.s: third_party/shine/kernels_x86.c.s
+.PHONY : third_party/shine/kernels_x86.s
+
+# target to generate assembly for a file
+third_party/shine/kernels_x86.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/kernels_x86.c.s
+.PHONY : third_party/shine/kernels_x86.c.s
+
+third_party/shine/l3bitstream.o: third_party/shine/l3bitstream.c.o
+.PHONY : third_party/shine/l3bitstream.o
+
+# target to build an object file
+third_party/shine/l3bitstream.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3bitstream.c.o
+.PHONY : third_party/shine/l3bitstream.c.o
+
+third_party/shine/l3bitstream.i: third_party/shine/l3bitstream.c.i
+.PHONY : third_party/shine/l3bitstream.i
+
+# target to preprocess a source file
+third_party/shine/l3bitstream.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3bitstream.c.i
+.PHONY : third_party/shine/l3bitstream.c.i
+
+third_party/shine/l3bitstream.s: third_party/shine/l3bitstream.c.s
+.PHONY : third_party/shine/l3bitstream.s
+
+# target to generate assembly for a file
+third_party/shine/l3bitstream.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3bitstream.c.s
+.PHONY : third_party/shine/l3bitstream.c.s
+
+third_party/shine/l3loop.o: third_party/shine/l3loop.c.o
+.PHONY : third_party/shine/l3loop.o
+
+# target to build an object file
+third_party/shine/l3loop.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3loop.c.o
+.PHONY : third_party/shine/l3loop.c.o
+
+third_party/shine/l3loop.i: third_party/shine/l3loop.c.i
+.PHONY : third_party/shine/l3loop.i
+
+# target to preprocess a source file
+third_party/shine/l3loop.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3loop.c.i
+.PHONY : third_party/shine/l3loop.c.i
+
+third_party/shine/l3loop.s: third_party/shine/l3loop.c.s
+.PHONY : third_party/shine/l3loop.s
+
+# target to generate assembly for a file
+third_party/shine/l3loop.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3loop.c.s
+.PHONY : third_party/shine/l3loop.c.s
+
+third_party/shine/l3mdct.o: third_party/shine/l3mdct.c.o
+.PHONY : third_party/shine/l3mdct.o
+
+# target to build an object file
+third_party/shine/l3mdct.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3mdct.c.o
+.PHONY : third_party/shine/l3mdct.c.o
+
+third_party/shine/l3mdct.i: third_party/shine/l3mdct.c.i
+.PHONY : third_party/shine/l3mdct.i
+
+# target to preprocess a source file
+third_party/shine/l3mdct.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3mdct.c.i
+.PHONY : third_party/shine/l3mdct.c.i
+
+third_party/shine/l3mdct.s: third_party/shine/l3mdct.c.s
+.PHONY : third_party/shine/l3mdct.s
+
+# target to generate assembly for a file
+third_party/shine/l3mdct.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3mdct.c.s
+.PHONY : third_party/shine/l3mdct.c.s
+
+third_party/shine/l3subband.o: third_party/shine/l3subband.c.o
+.PHONY : third_party/shine/l3subband.o
+
+# target to build an object file
+third_party/shine/l3subband.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3subband.c.o
+.PHONY : third_party/shine/l3subband.c.o
+
+third_party/shine/l3subband.i: third_party/shine/l3subband.c.i
+.PHONY : third_party/shine/l3subband.i
+
+# target to preprocess a source file
+third_party/shine/l3subband.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3subband.c.i
+.PHONY : third_party/shine/l3subband.c.i
+
+third_party/shine/l3subband.s: third_party/shine/l3subband.c.s
+.PHONY : third_party/shine/l3subband.s
+
+# target to generate assembly for a file
+third_party/shine/l3subband.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/l3subband.c.s
+.PHONY : third_party/shine/l3subband.c.s
+
+third_party/shine/layer3.o: third_party/shine/layer3.c.o
+.PHONY : third_party/shine/layer3.o
+
+# target to build an object file
+third_party/shine/layer3.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/layer3.c.o
+.PHONY : third_party/shine/layer3.c.o
+
+third_party/shine/layer3.i: third_party/shine/layer3.c.i
+.PHONY : third_party/shine/layer3.i
+
+# target to preprocess a source file
+third_party/shine/layer3.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/layer3.c.i
+.PHONY : third_party/shine/layer3.c.i
+
+third_party/shine/layer3.s: third_party/shine/layer3.c.s
+.PHONY : third_party/shine/layer3.s
+
+# target to generate assembly for a file
+third_party/shine/layer3.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/layer3.c.s
+.PHONY : third_party/shine/layer3.c.s
+
+third_party/shine/precomputed_tables.o: third_party/shine/precomputed_tables.c.o
+.PHONY : third_party/shine/precomputed_tables.o
+
+# target to build an object file
+third_party/shine/precomputed_tables.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/precomputed_tables.c.o
+.PHONY : third_party/shine/precomputed_tables.c.o
+
+third_party/shine/precomputed_tables.i: third_party/shine/precomputed_tables.c.i
+.PHONY : third_party/shine/precomputed_tables.i
+
+# target to preprocess a source file
+third_party/shine/precomputed_tables.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/precomputed_tables.c.i
+.PHONY : third_party/shine/precomputed_tables.c.i
+
+third_party/shine/precomputed_tables.s: third_party/shine/precomputed_tables.c.s
+.PHONY : third_party/shine/precomputed_tables.s
+
+# target to generate assembly for a file
+third_party/shine/precomputed_tables.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/precomputed_tables.c.s
+.PHONY : third_party/shine/precomputed_tables.c.s
+
+third_party/shine/psy.o: third_party/shine/psy.c.o
+.PHONY : third_party/shine/psy.o
+
+# target to build an object file
+third_party/shine/psy.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/psy.c.o
+.PHONY : third_party/shine/psy.c.o
+
+third_party/shine/psy.i: third_party/shine/psy.c.i
+.PHONY : third_party/shine/psy.i
+
+# target to preprocess a source file
+third_party/shine/psy.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/psy.c.i
+.PHONY : third_party/shine/psy.c.i
+
+third_party/shine/psy.s: third_party/shine/psy.c.s
+.PHONY : third_party/shine/psy.s
+
+# target to generate assembly for a file
+third_party/shine/psy.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/psy.c.s
+.PHONY : third_party/shine/psy.c.s
+
+third_party/shine/resample.o: third_party/shine/resample.c.o
+.PHONY : third_party/shine/resample.o
+
+# target to build an object file
+third_party/shine/resample.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/resample.c.o
+.PHONY : third_party/shine/resample.c.o
+
+third_party/shine/resample.i: third_party/shine/resample.c.i
+.PHONY : third_party/shine/resample.i
+
+# target to preprocess a source file
+third_party/shine/resample.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/resample.c.i
+.PHONY : third_party/shine/resample.c.i
+
+third_party/shine/resample.s: third_party/shine/resample.c.s
+.PHONY : third_party/shine/resample.s
+
+# target to generate assembly for a file
+third_party/shine/resample.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/resample.c.s
+.PHONY : third_party/shine/resample.c.s
+
+third_party/shine/reservoir.o: third_party/shine/reservoir.c.o
+.PHONY : third_party/shine/reservoir.o
+
+# target to build an object file
+third_party/shine/reservoir.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/reservoir.c.o
+.PHONY : third_party/shine/reservoir.c.o
+
+third_party/shine/reservoir.i: third_party/shine/reservoir.c.i
+.PHONY : third_party/shine/reservoir.i
+
+# target to preprocess a source file
+third_party/shine/reservoir.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/reservoir.c.i
+.PHONY : third_party/shine/reservoir.c.i
+
+third_party/shine/reservoir.s: third_party/shine/reservoir.c.s
+.PHONY : third_party/shine/reservoir.s
+
+# target to generate assembly for a file
+third_party/shine/reservoir.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/reservoir.c.s
+.PHONY : third_party/shine/reservoir.c.s
+
+third_party/shine/tables.o: third_party/shine/tables.c.o
+.PHONY : third_party/shine/tables.o
+
+# target to build an object file
+third_party/shine/tables.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/tables.c.o
+.PHONY : third_party/shine/tables.c.o
+
+third_party/shine/tables.i: third_party/shine/tables.c.i
+.PHONY : third_party/shine/tables.i
+
+# target to preprocess a source file
+third_party/shine/tables.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/tables.c.i
+.PHONY : third_party/shine/tables.c.i
+
+third_party/shine/tables.s: third_party/shine/tables.c.s
+.PHONY : third_party/shine/tables.s
+
+# target to generate assembly for a file
+third_party/shine/tables.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/shine.dir/build.make CMakeFiles/shine.dir/third_party/shine/tables.c.s
+.PHONY : third_party/shine/tables.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -1308,6 +1753,7 @@ help:
 	@echo "... UPICNative_Standalone"
 	@echo "... UPICNative_VST3"
 	@echo "... juce_vst3_helper"
+	@echo "... shine"
 	@echo "... Source/DSP/GlitchFX.o"
 	@echo "... Source/DSP/GlitchFX.i"
 	@echo "... Source/DSP/GlitchFX.s"
@@ -1329,6 +1775,9 @@ help:
 	@echo "... Source/DSP/Wavetable.o"
 	@echo "... Source/DSP/Wavetable.i"
 	@echo "... Source/DSP/Wavetable.s"
+	@echo "... Source/MacWindowStyle.o"
+	@echo "... Source/MacWindowStyle.i"
+	@echo "... Source/MacWindowStyle.s"
 	@echo "... Source/Model/ScoreDocument.o"
 	@echo "... Source/Model/ScoreDocument.i"
 	@echo "... Source/Model/ScoreDocument.s"
@@ -1338,6 +1787,9 @@ help:
 	@echo "... Source/PluginProcessor.o"
 	@echo "... Source/PluginProcessor.i"
 	@echo "... Source/PluginProcessor.s"
+	@echo "... Source/Recorder.o"
+	@echo "... Source/Recorder.i"
+	@echo "... Source/Recorder.s"
 	@echo "... Source/UI/DraftingCanvas.o"
 	@echo "... Source/UI/DraftingCanvas.i"
 	@echo "... Source/UI/DraftingCanvas.s"
@@ -1431,6 +1883,54 @@ help:
 	@echo "... build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.o"
 	@echo "... build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.i"
 	@echo "... build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.s"
+	@echo "... third_party/shine/bitstream.o"
+	@echo "... third_party/shine/bitstream.i"
+	@echo "... third_party/shine/bitstream.s"
+	@echo "... third_party/shine/huffman.o"
+	@echo "... third_party/shine/huffman.i"
+	@echo "... third_party/shine/huffman.s"
+	@echo "... third_party/shine/info.o"
+	@echo "... third_party/shine/info.i"
+	@echo "... third_party/shine/info.s"
+	@echo "... third_party/shine/kernels.o"
+	@echo "... third_party/shine/kernels.i"
+	@echo "... third_party/shine/kernels.s"
+	@echo "... third_party/shine/kernels_arm.o"
+	@echo "... third_party/shine/kernels_arm.i"
+	@echo "... third_party/shine/kernels_arm.s"
+	@echo "... third_party/shine/kernels_x86.o"
+	@echo "... third_party/shine/kernels_x86.i"
+	@echo "... third_party/shine/kernels_x86.s"
+	@echo "... third_party/shine/l3bitstream.o"
+	@echo "... third_party/shine/l3bitstream.i"
+	@echo "... third_party/shine/l3bitstream.s"
+	@echo "... third_party/shine/l3loop.o"
+	@echo "... third_party/shine/l3loop.i"
+	@echo "... third_party/shine/l3loop.s"
+	@echo "... third_party/shine/l3mdct.o"
+	@echo "... third_party/shine/l3mdct.i"
+	@echo "... third_party/shine/l3mdct.s"
+	@echo "... third_party/shine/l3subband.o"
+	@echo "... third_party/shine/l3subband.i"
+	@echo "... third_party/shine/l3subband.s"
+	@echo "... third_party/shine/layer3.o"
+	@echo "... third_party/shine/layer3.i"
+	@echo "... third_party/shine/layer3.s"
+	@echo "... third_party/shine/precomputed_tables.o"
+	@echo "... third_party/shine/precomputed_tables.i"
+	@echo "... third_party/shine/precomputed_tables.s"
+	@echo "... third_party/shine/psy.o"
+	@echo "... third_party/shine/psy.i"
+	@echo "... third_party/shine/psy.s"
+	@echo "... third_party/shine/resample.o"
+	@echo "... third_party/shine/resample.i"
+	@echo "... third_party/shine/resample.s"
+	@echo "... third_party/shine/reservoir.o"
+	@echo "... third_party/shine/reservoir.i"
+	@echo "... third_party/shine/reservoir.s"
+	@echo "... third_party/shine/tables.o"
+	@echo "... third_party/shine/tables.i"
+	@echo "... third_party/shine/tables.s"
 .PHONY : help
 
 

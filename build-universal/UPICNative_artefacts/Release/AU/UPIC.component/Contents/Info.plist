@@ -4,15 +4,15 @@
 <plist>
   <dict>
     <key>CFBundleExecutable</key>
-    <string>UPIC Native</string>
+    <string>UPIC</string>
     <key>CFBundleIconFile</key>
     <string></string>
     <key>CFBundleIdentifier</key>
     <string>com.Upic.UPICNative</string>
     <key>CFBundleName</key>
-    <string>UPIC Native</string>
+    <string>UPIC</string>
     <key>CFBundleDisplayName</key>
-    <string>UPIC Native</string>
+    <string>UPIC</string>
     <key>CFBundlePackageType</key>
     <string>BNDL</string>
     <key>CFBundleSignature</key>
@@ -29,11 +29,11 @@
     <array>
       <dict>
         <key>name</key>
-        <string>Upic: UPIC Native</string>
+        <string>Upic: UPIC</string>
         <key>description</key>
-        <string>UPIC Native</string>
+        <string>UPIC</string>
         <key>factoryFunction</key>
-        <string>UPIC_NativeAUFactory</string>
+        <string>UPICAUFactory</string>
         <key>manufacturer</key>
         <string>Upic</string>
         <key>type</key>

@@ -22,8 +22,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o"
   "CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o.d"
   "UPICNative_artefacts/JuceLibraryCode/UPICNative_VST3/PkgInfo"
-  "UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents/MacOS/UPIC Native"
-  "UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents/MacOS/UPIC Native.pdb"
+  "UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC"
+  "UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC.pdb"
 )
 
 # Per-language clean rules from dependency scanning.

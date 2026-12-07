@@ -13,12 +13,16 @@ file(REMOVE_RECURSE
   "CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o.d"
   "CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o"
   "CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o.d"
+  "CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o"
+  "CMakeFiles/UPICNative.dir/Source/MacWindowStyle.mm.o.d"
   "CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o"
   "CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o.d"
   "CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o"
   "CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o.d"
   "CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o"
   "CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o.d"
+  "CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o"
+  "CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o.d"
   "CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o"
   "CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o.d"
   "CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o"
@@ -57,8 +61,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o.d"
   "CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o"
   "CMakeFiles/UPICNative.dir/build/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o.d"
-  "UPICNative_artefacts/Release/libUPIC Native_SharedCode.a"
-  "UPICNative_artefacts/Release/libUPIC Native_SharedCode.pdb"
+  "UPICNative_artefacts/Release/libUPIC_SharedCode.a"
+  "UPICNative_artefacts/Release/libUPIC_SharedCode.pdb"
 )
 
 # Per-language clean rules from dependency scanning.

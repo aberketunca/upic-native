@@ -76,9 +76,9 @@ UPICNative_artefacts/JuceLibraryCode/UPICNative_Standalone/PkgInfo:
 CMakeFiles/UPICNative_Standalone.dir/codegen:
 .PHONY : CMakeFiles/UPICNative_Standalone.dir/codegen
 
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/Resources/RecentFilesMenuTemplate.nib: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/extras/Build/CMake/RecentFilesMenuTemplate.nib
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Copying OS X content UPICNative_artefacts/Release/Standalone/UPIC Native.app/Contents/Resources/RecentFilesMenuTemplate.nib"
-	$(CMAKE_COMMAND) -E copy /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/extras/Build/CMake/RecentFilesMenuTemplate.nib "UPICNative_artefacts/Release/Standalone/UPIC Native.app/Contents/Resources/RecentFilesMenuTemplate.nib"
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/Resources/RecentFilesMenuTemplate.nib: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/extras/Build/CMake/RecentFilesMenuTemplate.nib
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Copying OS X content UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/Resources/RecentFilesMenuTemplate.nib"
+	$(CMAKE_COMMAND) -E copy /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/extras/Build/CMake/RecentFilesMenuTemplate.nib UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/Resources/RecentFilesMenuTemplate.nib
 
 CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o: CMakeFiles/UPICNative_Standalone.dir/flags.make
 CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o: /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp
@@ -251,27 +251,28 @@ UPICNative_Standalone_OBJECTS = \
 # External object files for target UPICNative_Standalone
 UPICNative_Standalone_EXTERNAL_OBJECTS =
 
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/build.make
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a
-UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_Standalone.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable \"UPICNative_artefacts/Release/Standalone/UPIC Native.app/Contents/MacOS/UPIC Native\""
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/build.make
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: UPICNative_artefacts/Release/libUPIC_SharedCode.a
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: libshine.a
+UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC: CMakeFiles/UPICNative_Standalone.dir/link.txt
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/UPICNative_Standalone.dir/link.txt --verbose=$(VERBOSE)
-	/opt/homebrew/bin/cmake -E copy /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/JuceLibraryCode/UPICNative_Standalone/PkgInfo "/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/Standalone/UPIC Native.app/Contents"
+	/opt/homebrew/bin/cmake -E copy /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/JuceLibraryCode/UPICNative_Standalone/PkgInfo /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/Standalone/UPIC.app/Contents
 
 # Rule to build all files generated by this target.
-CMakeFiles/UPICNative_Standalone.dir/build: UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/MacOS/UPIC\ Native
-CMakeFiles/UPICNative_Standalone.dir/build: UPICNative_artefacts/Release/Standalone/UPIC\ Native.app/Contents/Resources/RecentFilesMenuTemplate.nib
+CMakeFiles/UPICNative_Standalone.dir/build: UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/MacOS/UPIC
+CMakeFiles/UPICNative_Standalone.dir/build: UPICNative_artefacts/Release/Standalone/UPIC.app/Contents/Resources/RecentFilesMenuTemplate.nib
 .PHONY : CMakeFiles/UPICNative_Standalone.dir/build
 
 CMakeFiles/UPICNative_Standalone.dir/clean:

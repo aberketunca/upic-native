@@ -247,32 +247,33 @@ UPICNative_VST3_OBJECTS = \
 # External object files for target UPICNative_VST3
 UPICNative_VST3_EXTERNAL_OBJECTS =
 
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/build.make
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: UPICNative_artefacts/Release/libUPIC\ Native_SharedCode.a
-UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native: CMakeFiles/UPICNative_VST3.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX CFBundle shared module \"UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents/MacOS/UPIC Native\""
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/build.make
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: UPICNative_artefacts/Release/libUPIC_SharedCode.a
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: libshine.a
+UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC: CMakeFiles/UPICNative_VST3.dir/link.txt
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX CFBundle shared module UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/UPICNative_VST3.dir/link.txt --verbose=$(VERBOSE)
-	/opt/homebrew/bin/cmake -E copy /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/JuceLibraryCode/UPICNative_VST3/PkgInfo "/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents"
-	/opt/homebrew/bin/cmake "-Dsrc=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC Native.vst3" -P /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/extras/Build/CMake/checkBundleSigning.cmake
+	/opt/homebrew/bin/cmake -E copy /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/JuceLibraryCode/UPICNative_VST3/PkgInfo /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents
+	/opt/homebrew/bin/cmake -Dsrc=/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3 -P /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/extras/Build/CMake/checkBundleSigning.cmake
 	/opt/homebrew/bin/cmake -E echo removing\ moduleinfo.json
-	/opt/homebrew/bin/cmake -E remove -f /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/moduleinfo.json /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/Resources/moduleinfo.json
-	/opt/homebrew/bin/cmake -E echo "creating /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents/Resources/moduleinfo.json"
-	/opt/homebrew/bin/cmake -E make_directory "/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents/Resources"
-	./juce_vst3_helper -create -version 0.1.0 -path "/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC Native.vst3" -output "/Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC Native.vst3/Contents/Resources/moduleinfo.json"
+	/opt/homebrew/bin/cmake -E remove -f /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/moduleinfo.json /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/Resources/moduleinfo.json
+	/opt/homebrew/bin/cmake -E echo "creating /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/Resources/moduleinfo.json"
+	/opt/homebrew/bin/cmake -E make_directory /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/Resources
+	./juce_vst3_helper -create -version 0.1.0 -path /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3 -output /Users/berke/Desktop/tapes/upic/upic-native/build-universal/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/Resources/moduleinfo.json
 
 # Rule to build all files generated by this target.
-CMakeFiles/UPICNative_VST3.dir/build: UPICNative_artefacts/Release/VST3/UPIC\ Native.vst3/Contents/MacOS/UPIC\ Native
+CMakeFiles/UPICNative_VST3.dir/build: UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC
 .PHONY : CMakeFiles/UPICNative_VST3.dir/build
 
 CMakeFiles/UPICNative_VST3.dir/clean:
