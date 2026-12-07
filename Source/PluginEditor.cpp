@@ -1,14 +1,85 @@
 #include "PluginEditor.h"
+#if JUCE_MAC
+ #include "MacWindowStyle.h"
+#endif
 
 using namespace upic::ui;
 
-UpicEditor::~UpicEditor() { setLookAndFeel(nullptr); }
+#if JucePlugin_Build_Standalone
+ #include <juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h>
+#endif
+
+// Standalone only: a native macOS menu with the audio-device dialog the stock window hides behind its own bar.
+struct UpicEditor::StandaloneMenu : public juce::MenuBarModel
+{
+    StandaloneMenu()
+    {
+       #if JUCE_MAC
+        extra.addItem(1, "audio settings...");
+        juce::MenuBarModel::setMacMainMenu(this, &extra);
+       #endif
+    }
+    ~StandaloneMenu() override
+    {
+       #if JUCE_MAC
+        juce::MenuBarModel::setMacMainMenu(nullptr);
+       #endif
+    }
+    juce::StringArray getMenuBarNames() override { return {}; }
+    juce::PopupMenu getMenuForIndex(int, const juce::String&) override { return {}; }
+    void menuItemSelected(int id, int) override
+    {
+       #if JucePlugin_Build_Standalone
+        if (id == 1)
+            if (auto* holder = juce::StandalonePluginHolder::getInstance())
+                holder->showAudioSettingsDialog();
+       #else
+        juce::ignoreUnused(id);
+       #endif
+    }
+    juce::PopupMenu extra;
+};
+
+UpicEditor::~UpicEditor()
+{
+    standaloneMenu.reset();
+    setLookAndFeel(nullptr);
+}
+
+void UpicEditor::timerCallback()
+{
+    bar.setPlaying(proc.playing.load(std::memory_order_relaxed));
+    const int rev = proc.scoreRevision.load();
+    if (rev != seenScoreRevision)
+    {
+        seenScoreRevision = rev;
+        canvas.repaint();
+    }
+}
+
+// In the standalone app the stock window paints its own petrol-blue title bar.
+// Switch to the system title bar and match the window colour to the UI.
+void UpicEditor::parentHierarchyChanged()
+{
+    if (windowStyled || ! juce::JUCEApplicationBase::isStandaloneApp()) return;
+    if (auto* w = dynamic_cast<juce::DocumentWindow*>(getTopLevelComponent()))
+    {
+        windowStyled = true;
+        w->setBackgroundColour(col::chassis);
+       #if JUCE_MAC
+        w->setUsingNativeTitleBar(true);
+        upicStyleMacWindow(w->getWindowHandle(), col::chassis.getFloatRed(), col::chassis.getFloatGreen(), col::chassis.getFloatBlue());
+       #endif
+        standaloneMenu = std::make_unique<StandaloneMenu>();
+    }
+}
 
 UpicEditor::UpicEditor(UpicProcessor& p)
-    : AudioProcessorEditor(&p), proc(p), bar(p), canvas(p), envPanel(p.apvts), filterPanel(p.apvts)
+    : AudioProcessorEditor(&p), proc(p), bar(p), canvas(p), recorderPill(p), envPanel(p.apvts), filterPanel(p.apvts)
 {
     addAndMakeVisible(bar);
     addAndMakeVisible(canvas);
+    addAndMakeVisible(recorderPill);
     addAndMakeVisible(envPanel);
     addAndMakeVisible(filterPanel);
 
@@ -136,6 +207,7 @@ void UpicEditor::resized()
     bar.setBounds(r.removeFromTop(44));
     consoleArea = r.removeFromBottom(juce::roundToInt((float) r.getHeight() * 0.35f));
     canvas.setBounds(r);
+    recorderPill.setBounds(r.getRight() - 14 - 300, r.getY() + 14, 300, 32);
     auto w0 = wellRect(0);
     waveButton.setBounds(w0.getX() + 10, w0.getY() + 30, juce::jmax(120, w0.getWidth() - 20 - 88), 26);
     presetButton.setBounds(waveButton.getRight() + 4, w0.getY() + 30, 84, 26);

@@ -21,6 +21,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout UpicProcessor::createLayout(
                                                                   "SK MOOG", "SK JUNO", "SK DX7", "SK VOX", "SK EPIANO", "SK PAD",
                                                                   "SK SSAW", "SK 303", "SK CHOIR", "SK CLAV" },
                                                  upic::VoiceManager::numWaves));
+    l.add(std::make_unique<AudioParameterChoice>(ParameterID { "recFormat", 1 }, "Record Format",
+                                                 StringArray { "WAV", "MP3" }, 0));
     l.add(std::make_unique<AudioParameterChoice>(ParameterID { "fftSize", 1 }, "FFT Size",
                                                  StringArray { "512", "1024", "2048", "4096" }, 2));
     l.add(std::make_unique<AudioParameterChoice>(ParameterID { "window", 1 }, "Window",
@@ -28,7 +30,15 @@ juce::AudioProcessorValueTreeState::ParameterLayout UpicProcessor::createLayout(
     l.add(std::make_unique<AudioParameterChoice>(ParameterID { "overlap", 1 }, "Overlap",
                                                  StringArray { "50%", "75%", "87.5%" }, 1));
     l.add(std::make_unique<AudioParameterChoice>(ParameterID { "fxMode", 1 }, "Spectral Filter",
-                                                 StringArray { "OFF", "LOWPASS", "HIGHPASS", "GATE", "TILT", "SMEAR", "FREEZE", "SHIFT", "COMB" }, 0));
+                                                 StringArray { "OFF", "LOWPASS", "HIGHPASS", "BANDPASS", "NOTCH", "GATE", "TILT", "SMEAR", "FREEZE", "SHIFT", "COMB" }, 0));
+    {
+        NormalisableRange<float> cutoff(20.0f, 20000.0f, 0.0f);
+        cutoff.setSkewForCentre(1000.0f);
+        l.add(std::make_unique<AudioParameterFloat>(ParameterID { "fxCutoff", 1 }, "Filter Cutoff", cutoff, 1000.0f));
+        NormalisableRange<float> q(0.3f, 20.0f, 0.0f);
+        q.setSkewForCentre(2.0f);
+        l.add(std::make_unique<AudioParameterFloat>(ParameterID { "fxQ", 1 }, "Filter Q", q, 0.707f));
+    }
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "fxAmount", 1 }, "Filter Amount",
                                                 NormalisableRange<float>(0.0f, 100.0f, 1.0f), 50.0f));
     l.add(std::make_unique<AudioParameterFloat>(ParameterID { "fxMix", 1 }, "Filter Mix",
@@ -76,6 +86,8 @@ UpicProcessor::UpicProcessor()
     fxModeParam   = apvts.getRawParameterValue("fxMode");
     fxAmountParam = apvts.getRawParameterValue("fxAmount");
     fxMixParam    = apvts.getRawParameterValue("fxMix");
+    fxCutoffParam = apvts.getRawParameterValue("fxCutoff");
+    fxQParam      = apvts.getRawParameterValue("fxQ");
     harmParam     = apvts.getRawParameterValue("harm");
     rollParam     = apvts.getRawParameterValue("roll");
     phaseParam    = apvts.getRawParameterValue("phase");
@@ -255,7 +267,8 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         sp.activePage = vp.activePage;
         sketch.process(isPlaying && useSketch, positionSeconds, duration, sp, left, right, n);
         glitch.process(left, right, n, chopParam->load() * 0.01f);
-        specFilter.process(left, right, n, (int) fxModeParam->load(), fxAmountParam->load() * 0.01f, fxMixParam->load() * 0.01f);
+        specFilter.process(left, right, n, (int) fxModeParam->load(), fxAmountParam->load() * 0.01f, fxMixParam->load() * 0.01f,
+                           fxCutoffParam->load(), fxQParam->load());
         chorus.process(left, right, n, chorusParam->load() * 0.01f);
         reverb.process(left, right, n, reverbParam->load() * 0.01f);
 
@@ -266,6 +279,7 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
             for (int i = 0; i < n; ++i)
                 d[i] = std::tanh(d[i] * g);
         }
+        recorder.write(buffer);
     }
 
     if (isPlaying && ! hostSync)
@@ -288,10 +302,64 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
 
 juce::AudioProcessorEditor* UpicProcessor::createEditor() { return new UpicEditor(*this); }
 
+static juce::String scoreToString(const upic::ScoreDocument& score)
+{
+    juce::MemoryOutputStream out;
+    out.writeInt(1);   // format version
+    for (int p = 0; p < upic::numPages; ++p)
+    {
+        const auto& arcs = score.arcs(p);
+        out.writeInt((int) arcs.size());
+        for (const auto& a : arcs)
+        {
+            out.writeInt(a.group);
+            out.writeFloat(a.pan);
+            out.writeFloat(a.gain);
+            out.writeInt((int) a.points.size());
+            for (const auto& pt : a.points)
+            {
+                out.writeFloat(pt.timeNorm);
+                out.writeFloat(pt.freqHz);
+                out.writeFloat(pt.pressure);
+            }
+        }
+    }
+    return out.getMemoryBlock().toBase64Encoding();
+}
+
+static void scoreFromString(upic::ScoreDocument& score, const juce::String& text)
+{
+    juce::MemoryBlock block;
+    if (! block.fromBase64Encoding(text)) return;
+    juce::MemoryInputStream in(block, false);
+    if (in.readInt() != 1) return;
+
+    score.clearAll();
+    for (int p = 0; p < upic::numPages && ! in.isExhausted(); ++p)
+    {
+        const int count = in.readInt();
+        for (int i = 0; i < count && ! in.isExhausted(); ++i)
+        {
+            const int group = in.readInt();
+            const float pan = in.readFloat(), gain = in.readFloat();
+            const int np = in.readInt();
+            if (np < 0 || np > 100000) return;
+            std::vector<upic::ArcPoint> pts((size_t) np);
+            for (auto& pt : pts) { pt.timeNorm = in.readFloat(); pt.freqHz = in.readFloat(); pt.pressure = in.readFloat(); }
+            if (group > 0) score.reserveGroup(group);
+            const int id = score.addArc(p, std::move(pts), group);
+            if (id >= 0)
+                for (auto& a : score.arcs(p))
+                    if (a.id == id) { a.pan = pan; a.gain = gain; }
+        }
+    }
+}
+
 void UpicProcessor::getStateInformation(juce::MemoryBlock& dest)
 {
     juce::MemoryBlock tbl(tableRaw.data(), sizeof(float) * tableRaw.size());
     apvts.state.setProperty("wavetable", tbl.toBase64Encoding(), nullptr);
+    apvts.state.setProperty("score", scoreToString(score), nullptr);
     if (auto xml = apvts.copyState().createXml())
         copyXmlToBinary(*xml, dest);
 }
@@ -306,6 +374,13 @@ void UpicProcessor::setStateInformation(const void* data, int size)
             if (tbl.fromBase64Encoding(apvts.state.getProperty("wavetable").toString())
                 && tbl.getSize() == sizeof(float) * upic::wtSize)
                 setWavetable(static_cast<const float*>(tbl.getData()));
+
+            if (apvts.state.hasProperty("score"))
+            {
+                scoreFromString(score, apvts.state.getProperty("score").toString());
+                publishScore();
+                scoreRevision.fetch_add(1);
+            }
         }
 }
 

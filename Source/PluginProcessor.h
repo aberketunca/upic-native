@@ -6,6 +6,7 @@
 #include "DSP/GlitchFX.h"
 #include "DSP/MasterFX.h"
 #include "DSP/SpectralFilter.h"
+#include "Recorder.h"
 #include "DSP/Wavetable.h"
 
 namespace upic
@@ -65,7 +66,7 @@ public:
     bool hasEditor() const override { return true; }
 
     const juce::String getName() const override { return "UPIC Native"; }
-    bool acceptsMidi() const override { return false; }
+    bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0.0; }
     int getNumPrograms() override { return 1; }
@@ -89,6 +90,9 @@ public:
     std::atomic<float> playheadNorm { 0.0f };
     std::atomic<bool>  playing { false };
     std::atomic<int>   activePage { 0 };
+    std::atomic<int>   scoreRevision { 0 };   // bumped when the score is replaced by loading state
+    upic::Recorder     recorder;
+    double currentSampleRate() const { return sampleRate; }
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
@@ -124,6 +128,8 @@ private:
     std::atomic<float>* fxModeParam = nullptr;
     std::atomic<float>* fxAmountParam = nullptr;
     std::atomic<float>* fxMixParam = nullptr;
+    std::atomic<float>* fxCutoffParam = nullptr;
+    std::atomic<float>* fxQParam = nullptr;
     std::atomic<float>* chorusParam = nullptr;
     std::atomic<float>* reverbParam = nullptr;
     std::atomic<float>* driftParam = nullptr;

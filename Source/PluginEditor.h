@@ -5,6 +5,7 @@
 #include "UI/EnvelopePanel.h"
 #include "UI/WavetableEditor.h"
 #include "UI/FilterPanel.h"
+#include "UI/RecorderPill.h"
 
 class UpicEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
@@ -17,7 +18,8 @@ public:
     bool keyPressed(const juce::KeyPress&) override;
 
 private:
-    void timerCallback() override { bar.setPlaying(proc.playing.load(std::memory_order_relaxed)); }
+    void timerCallback() override;
+    void parentHierarchyChanged() override;
     void selectPage(int);
 
     upic::ui::HardwareLookAndFeel laf;   // declared first so it outlives every child
@@ -25,6 +27,11 @@ private:
     int activePage = 0;
     upic::ui::PageSwitcherBar bar;
     upic::ui::DraftingCanvas canvas;
+    upic::ui::RecorderPill recorderPill;
+    int seenScoreRevision = 0;
+    struct StandaloneMenu;
+    std::unique_ptr<StandaloneMenu> standaloneMenu;
+    bool windowStyled = false;
     juce::Rectangle<int> consoleArea;
     juce::Rectangle<int> wellRect(int i) const;
     upic::ui::EnvelopePanel envPanel;

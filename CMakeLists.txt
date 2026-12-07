@@ -33,11 +33,23 @@ juce_add_plugin(UPICNative
   FORMATS ${UPIC_FORMATS}
   PRODUCT_NAME "UPIC Native"
   IS_SYNTH TRUE
-  NEEDS_MIDI_INPUT FALSE
+  NEEDS_MIDI_INPUT TRUE
   MICROPHONE_PERMISSION_ENABLED FALSE
   AU_MAIN_TYPE kAudioUnitType_MusicDevice)
 
+# MP3 encoding: the bundled shine encoder (LGPL-2). Built on macOS only for now.
+if(APPLE)
+  file(GLOB SHINE_SOURCES third_party/shine/*.c)
+  add_library(shine STATIC ${SHINE_SOURCES})
+  target_compile_options(shine PRIVATE -fsigned-char -O2 -w)
+  set(UPIC_MP3 1)
+else()
+  set(UPIC_MP3 0)
+endif()
+
 target_sources(UPICNative PRIVATE
+  $<$<BOOL:${APPLE}>:Source/MacWindowStyle.mm>
+  Source/Recorder.cpp
   Source/PluginProcessor.cpp
   Source/PluginEditor.cpp
   Source/Model/ScoreDocument.cpp
@@ -54,7 +66,12 @@ target_sources(UPICNative PRIVATE
 target_compile_definitions(UPICNative PUBLIC
   JUCE_WEB_BROWSER=0
   JUCE_USE_CURL=0
-  JUCE_VST3_CAN_REPLACE_VST2=0)
+  JUCE_VST3_CAN_REPLACE_VST2=0
+  UPIC_HAVE_MP3=${UPIC_MP3})
+
+if(UPIC_MP3)
+  target_link_libraries(UPICNative PRIVATE shine)
+endif()
 
 target_link_libraries(UPICNative
   PRIVATE juce::juce_audio_utils juce::juce_dsp

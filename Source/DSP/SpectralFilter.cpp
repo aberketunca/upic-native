@@ -24,6 +24,24 @@ void SpectralFilter::configure(int size, int hopDivisor, int window)
     g = 0;
 }
 
+float SpectralFilter::filterGain(int mode, float f, float fc, float q)
+{
+    const float r = f / std::max(1.0f, fc);
+    const float r2 = r * r;
+    const float a = 1.0f - r2;
+    const float d = std::sqrt(a * a + (r / q) * (r / q)) + 1.0e-9f;
+    float g = 1.0f;
+    switch (mode)
+    {
+        case Lowpass:  g = 1.0f / d; break;
+        case Highpass: g = r2 / d; break;
+        case Bandpass: g = (r / q) / d; break;
+        case Notch:    g = std::abs(a) / d; break;
+        default: break;
+    }
+    return std::min(g, 31.6f);   // cap resonance at +30 dB
+}
+
 float SpectralFilter::rnd()
 {
     rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
@@ -55,18 +73,10 @@ void SpectralFilter::processFrame(Channel& c, uint64_t end, int mode, float amou
     {
         case SpectralFilter::Lowpass:
         case SpectralFilter::Highpass:
-        {
-            const float fc = 20.0f * std::pow(1000.0f, amount);
-            gainAll([&](int k)
-            {
-                const float f = std::max(1.0f, (float) k * binHz);
-                const float x = 3.0f * std::log2(f / fc);                 // distance in thirds of an octave
-                float t = std::clamp(0.5f - x, 0.0f, 1.0f);
-                t = t * t * (3.0f - 2.0f * t);
-                return mode == SpectralFilter::Lowpass ? t : 1.0f - t;
-            });
+        case SpectralFilter::Bandpass:
+        case SpectralFilter::Notch:
+            gainAll([&](int k) { return filterGain(mode, std::max(1.0f, (float) k * binHz), curCutoff, curQ); });
             break;
-        }
         case SpectralFilter::Gate:
         {
             float peak = 0.0f;
@@ -158,8 +168,10 @@ void SpectralFilter::processFrame(Channel& c, uint64_t end, int mode, float amou
         c.acc[(size_t) ((start + (uint64_t) i) & ringMask)] += re[(size_t) i] * cfg.window[i] * norm;
 }
 
-void SpectralFilter::process(float* L, float* R, int n, int mode, float amount, float mix)
+void SpectralFilter::process(float* L, float* R, int n, int mode, float amount, float mix, float cutoff, float q)
 {
+    curCutoff = cutoff;
+    curQ = q;
     float* data[2] = { L, R };
     const int N = cfg.N, H = cfg.H;
     const bool active = mode != Off;

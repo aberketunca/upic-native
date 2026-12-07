@@ -64,6 +64,8 @@ public:
 
     int addArc(int page, std::vector<ArcPoint> points, int group = 0);
     int newGroup() { return nextGroup++; }
+    void reserveGroup(int g) { nextGroup = std::max(nextGroup, g + 1); }
+    void clearAll() { for (auto& p : pages) p.clear(); }
     int groupOf(int arcId) const;
     bool removeArc(int arcId);
     void clearPage(int page);
