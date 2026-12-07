@@ -1,0 +1,4 @@
+# Hashes of file build rules.
+029100d0341af12bcdad5fb7c06e4e56 UPICNative_artefacts/JuceLibraryCode/UPICNative_AU/PkgInfo
+9a2cbf3f75459c7dc70b0ef448522d95 UPICNative_artefacts/JuceLibraryCode/UPICNative_Standalone/PkgInfo
+beb7e8c5263c3a9ae39e505daf862f5c UPICNative_artefacts/JuceLibraryCode/UPICNative_VST3/PkgInfo
