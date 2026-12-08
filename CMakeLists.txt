@@ -1,13 +1,17 @@
 cmake_minimum_required(VERSION 3.22)
 
 if(APPLE)
-  set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "")
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "")
   if(NOT CMAKE_OSX_ARCHITECTURES)
     set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
   endif()
 endif()
 if(MSVC)
   set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
 
 project(UPICNative VERSION 0.1.0 LANGUAGES C CXX)
@@ -76,3 +80,31 @@ endif()
 target_link_libraries(UPICNative
   PRIVATE juce::juce_audio_utils juce::juce_dsp
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+
+# macOS: every standalone build is also assembled as dist/UPIC/UPIC.app (ad-hoc signed)
+# with a UPIC.zip beside it, ready to send.
+if(APPLE)
+  set(UPIC_DIST "${CMAKE_SOURCE_DIR}/dist")
+  if(NOT EXISTS "${UPIC_DIST}/UPIC/README.txt")
+    file(WRITE "${UPIC_DIST}/UPIC/README.txt"
+"UPIC
+
+1. Double-click UPIC.app.
+2. If macOS says it can't be opened: right-click UPIC.app, choose Open, then Open again. You only need to do this once.
+   Still blocked? Open System Settings > Privacy & Security, scroll down, click \"Open Anyway\".
+
+Draw on the page with the mouse. Press space to play. Keys 1-8 switch pages.
+The rec button (top right) saves a wav or mp3 to Music/UPIC Recordings.
+Audio device settings are in the UPIC menu in the menu bar.
+Turn the volume down first.
+")
+  endif()
+  add_custom_command(TARGET UPICNative_Standalone POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E rm -rf "${UPIC_DIST}/UPIC/UPIC.app"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "$<TARGET_BUNDLE_DIR:UPICNative_Standalone>" "${UPIC_DIST}/UPIC/UPIC.app"
+    COMMAND codesign --force --deep -s - "${UPIC_DIST}/UPIC/UPIC.app"
+    COMMAND ${CMAKE_COMMAND} -E rm -f "${UPIC_DIST}/UPIC.zip"
+    COMMAND ditto -c -k --sequesterRsrc --keepParent "${UPIC_DIST}/UPIC" "${UPIC_DIST}/UPIC.zip"
+    COMMENT "Packaging dist/UPIC/UPIC.app and dist/UPIC.zip"
+    VERBATIM)
+endif()
