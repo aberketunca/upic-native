@@ -1,88 +1,17 @@
 [ 26%] Built target shine
-[ 30%] Built target juce_vst3_helper
-[ 31%] Building CXX object CMakeFiles/UPICNative.dir/Source/PluginProcessor.cpp.o
-[ 33%] Building CXX object CMakeFiles/UPICNative.dir/Source/Recorder.cpp.o
-[ 34%] Building CXX object CMakeFiles/UPICNative.dir/Source/PluginEditor.cpp.o
-[ 38%] Building CXX object CMakeFiles/UPICNative.dir/Source/Model/ScoreDocument.cpp.o
-[ 38%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/Wavetable.cpp.o
-[ 39%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/VoiceManager.cpp.o
-[ 41%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/SpectralFilter.cpp.o
-[ 42%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/Stft.cpp.o
-[ 44%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/SketchEngine.cpp.o
-[ 46%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/MasterFX.cpp.o
-[ 47%] Building CXX object CMakeFiles/UPICNative.dir/Source/DSP/GlitchFX.cpp.o
-[ 49%] Building CXX object CMakeFiles/UPICNative.dir/Source/UI/DraftingCanvas.cpp.o
-[ 50%] Building CXX object CMakeFiles/UPICNative.dir/Source/UI/PageSwitcherBar.cpp.o
-[ 52%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_ara.cpp.o
-[ 53%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors_lv2_libs.cpp.o
-[ 55%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.mm.o
-[ 57%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.mm.o
-[ 58%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm.o
-[ 60%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
-[ 61%] Building C object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
-[ 63%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.mm.o
-[ 65%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_events/juce_events.mm.o
-[ 66%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
-[ 68%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_core/juce_core.mm.o
-In file included from /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.mm:35:
-In file included from /Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:187:
-/Users/berke/Desktop/tapes/upic/upic-native/build/_deps/juce-src/modules/juce_gui_basics/native/juce_NSViewComponentPeer_mac.mm:1636:23: warning: variable 'target' set but not used [-Wunused-but-set-variable]
- 1636 |             if (auto* target = findCurrentTextInputTarget())
-      |                       ^
-[ 69%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.mm.o
-[ 71%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.mm.o
-[ 73%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
-[ 74%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.mm.o
-[ 76%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.mm.o
-[ 77%] Building CXX object CMakeFiles/UPICNative.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.mm.o
-1 warning generated.
-[ 79%] Linking CXX static library "UPICNative_artefacts/libUPIC Native_SharedCode.a"
+[ 29%] Built target juce_vst3_helper
 [ 79%] Built target UPICNative
-[ 80%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 82%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 84%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[ 85%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[ 88%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[ 88%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 90%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 92%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[ 93%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[ 95%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[ 96%] Building CXX object CMakeFiles/UPICNative_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[ 98%] Linking CXX CFBundle shared module "UPICNative_artefacts/VST3/UPIC Native.vst3/Contents/MacOS/UPIC Native"
-/Users/berke/Desktop/tapes/upic/upic-native/build/UPICNative_artefacts/VST3/UPIC Native.vst3: code has no resources but signature indicates they must be present
+[ 81%] Linking CXX CFBundle shared module UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/MacOS/UPIC
+/Users/berke/Desktop/tapes/upic/upic-native/build/UPICNative_artefacts/Release/VST3/UPIC.vst3: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
-/Users/berke/Desktop/tapes/upic/upic-native/build/UPICNative_artefacts/VST3/UPIC Native.vst3: replacing existing signature
+/Users/berke/Desktop/tapes/upic/upic-native/build/UPICNative_artefacts/Release/VST3/UPIC.vst3: replacing existing signature
 removing moduleinfo.json
-creating /Users/berke/Desktop/tapes/upic/upic-native/build/UPICNative_artefacts//VST3/UPIC Native.vst3/Contents/Resources/moduleinfo.json
+creating /Users/berke/Desktop/tapes/upic/upic-native/build/UPICNative_artefacts/Release/VST3/UPIC.vst3/Contents/Resources/moduleinfo.json
 [100%] Built target UPICNative_VST3
 [ 27%] Built target shine
-[ 78%] Built target UPICNative
-[ 80%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 81%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 83%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 86%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 86%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[ 88%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[ 90%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[ 91%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[ 93%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[ 95%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[ 96%] Building CXX object CMakeFiles/UPICNative_AU.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[ 98%] Linking CXX CFBundle shared module "UPICNative_artefacts/AU/UPIC Native.component/Contents/MacOS/UPIC Native"
+[ 79%] Built target UPICNative
+[ 80%] Linking CXX CFBundle shared module UPICNative_artefacts/Release/AU/UPIC.component/Contents/MacOS/UPIC
 [100%] Built target UPICNative_AU
 [ 27%] Built target shine
-[ 78%] Built target UPICNative
-[ 80%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 81%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 83%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 85%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[ 86%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 88%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[ 90%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[ 91%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[ 93%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[ 95%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[ 96%] Building CXX object CMakeFiles/UPICNative_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[ 98%] Linking CXX executable "UPICNative_artefacts/Standalone/UPIC Native.app/Contents/MacOS/UPIC Native"
+[ 79%] Built target UPICNative
 [100%] Built target UPICNative_Standalone

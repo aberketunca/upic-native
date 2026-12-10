@@ -168,7 +168,7 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         {
             case upic::Command::Type::Play: isPlaying = true; break;
             case upic::Command::Type::Stop: isPlaying = false; positionSeconds = 0.0; break;
-            case upic::Command::Type::Seek: positionSeconds = (double) c.value * scoreSeconds(); break;
+            case upic::Command::Type::Seek: positionSeconds = (double) c.value * scoreSeconds() * (currentSnap != nullptr ? currentSnap->slots : 1); break;
         }
     });
 
@@ -218,7 +218,10 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         }
     }
 
-    const double duration = scoreSeconds();
+    // Pages play one after another, so the song is one page-length per non-empty page.
+    const int soloPage = allPagesParam->load() > 0.5f ? -1 : activePage.load(std::memory_order_relaxed);
+    const int songSlots = soloPage >= 0 || currentSnap == nullptr ? 1 : currentSnap->slots;
+    const double duration = scoreSeconds() * songSlots;
     if (lastDuration > 0.0 && std::abs(duration - lastDuration) > 1.0e-9)
         positionSeconds *= duration / lastDuration;   // a tempo change keeps the playhead at the same place in the score
     lastDuration = duration;
@@ -245,8 +248,7 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         vp.wave = (int) waveParam->load();
         vp.env = { attackParam->load(), decayParam->load(), sustainParam->load(), releaseParam->load() };
         vp.mips = haveTable ? localMips.data() : nullptr;
-        vp.allPages = allPagesParam->load() > 0.5f;
-        vp.activePage = activePage.load(std::memory_order_relaxed);
+        vp.soloPage = soloPage;
         vp.drift = driftParam->load() * 0.01f;
 
         auto* left = buffer.getWritePointer(0);
@@ -263,8 +265,7 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         sp.rolloff = rollParam->load();
         sp.phaseRandom = phaseParam->load() * 0.01f;
         sp.drift = vp.drift;
-        sp.allPages = vp.allPages;
-        sp.activePage = vp.activePage;
+        sp.soloPage = soloPage;
         sketch.process(isPlaying && useSketch, positionSeconds, duration, sp, left, right, n);
         glitch.process(left, right, n, chopParam->load() * 0.01f);
         specFilter.process(left, right, n, (int) fxModeParam->load(), fxAmountParam->load() * 0.01f, fxMixParam->load() * 0.01f,
@@ -296,7 +297,19 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
         }
     }
 
-    playheadNorm.store((float) (positionSeconds / duration), std::memory_order_relaxed);
+    const double tn = juce::jlimit(0.0, 1.0, positionSeconds / duration);
+    playheadNorm.store((float) tn, std::memory_order_relaxed);
+    if (soloPage >= 0)
+    {
+        playPage.store(soloPage, std::memory_order_relaxed);
+        playLocal.store((float) tn, std::memory_order_relaxed);
+    }
+    else
+    {
+        const int slot = juce::jmin(songSlots - 1, (int) (tn * songSlots));
+        playPage.store(currentSnap != nullptr ? currentSnap->pageOfSlot[(size_t) slot] : 0, std::memory_order_relaxed);
+        playLocal.store((float) (tn * songSlots - slot), std::memory_order_relaxed);
+    }
     playing.store(isPlaying, std::memory_order_relaxed);
 }
 
@@ -305,7 +318,7 @@ juce::AudioProcessorEditor* UpicProcessor::createEditor() { return new UpicEdito
 static juce::String scoreToString(const upic::ScoreDocument& score)
 {
     juce::MemoryOutputStream out;
-    out.writeInt(1);   // format version
+    out.writeInt(2);   // format version: 2 stores all 12 pages, 1 stored 8
     for (int p = 0; p < upic::numPages; ++p)
     {
         const auto& arcs = score.arcs(p);
@@ -332,10 +345,12 @@ static void scoreFromString(upic::ScoreDocument& score, const juce::String& text
     juce::MemoryBlock block;
     if (! block.fromBase64Encoding(text)) return;
     juce::MemoryInputStream in(block, false);
-    if (in.readInt() != 1) return;
+    const int version = in.readInt();
+    if (version != 1 && version != 2) return;
+    const int storedPages = version == 1 ? 8 : upic::numPages;
 
     score.clearAll();
-    for (int p = 0; p < upic::numPages && ! in.isExhausted(); ++p)
+    for (int p = 0; p < storedPages && ! in.isExhausted(); ++p)
     {
         const int count = in.readInt();
         for (int i = 0; i < count && ! in.isExhausted(); ++i)
@@ -360,6 +375,7 @@ void UpicProcessor::getStateInformation(juce::MemoryBlock& dest)
     juce::MemoryBlock tbl(tableRaw.data(), sizeof(float) * tableRaw.size());
     apvts.state.setProperty("wavetable", tbl.toBase64Encoding(), nullptr);
     apvts.state.setProperty("score", scoreToString(score), nullptr);
+    apvts.state.setProperty("pageCount", pageCount.load(), nullptr);
     if (auto xml = apvts.copyState().createXml())
         copyXmlToBinary(*xml, dest);
 }
@@ -378,6 +394,10 @@ void UpicProcessor::setStateInformation(const void* data, int size)
             if (apvts.state.hasProperty("score"))
             {
                 scoreFromString(score, apvts.state.getProperty("score").toString());
+                int pages = juce::jlimit(upic::defaultPages, upic::numPages, (int) apvts.state.getProperty("pageCount", upic::defaultPages));
+                for (int p = 0; p < upic::numPages; ++p)
+                    if (! score.arcs(p).empty()) pages = std::max(pages, p + 1);
+                pageCount.store(pages);
                 publishScore();
                 scoreRevision.fetch_add(1);
             }

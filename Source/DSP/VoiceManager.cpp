@@ -66,8 +66,9 @@ void VoiceManager::render(bool playing, double start, double duration, const Par
         const double t0 = start / duration, t1 = blockEnd / duration;
         for (const auto& a : snap->arcs)
         {
-            if (a.points.size() < 2 || (! P.allPages && a.page != P.activePage)) continue;
-            if (t0 > a.points.back().timeNorm || t1 < a.points.front().timeNorm) continue;
+            double slot = 0.0, K = 1.0;
+            if (a.points.size() < 2 || ! arcSlot(*snap, a, P.soloPage, slot, K)) continue;
+            if (t0 * K - slot > a.points.back().timeNorm || t1 * K - slot < a.points.front().timeNorm) continue;
 
             Voice* mine = nullptr;
             Voice* freeV = nullptr;
@@ -100,6 +101,13 @@ void VoiceManager::render(bool playing, double start, double duration, const Par
     for (auto& v : voices)
         if (v.active && ! v.seen) v.releasing = true;
 
+    // keep each voice's page position current (the snapshot or solo setting may have changed)
+    for (auto& v : voices)
+        if (v.active && v.arc != nullptr && snap != nullptr)
+        {
+            if (! arcSlot(*snap, *v.arc, P.soloPage, v.slot, v.K)) v.releasing = true;
+        }
+
     const float driftSemis = P.drift * 0.9f;
 
     for (auto& v : voices)
@@ -113,7 +121,7 @@ void VoiceManager::render(bool playing, double start, double duration, const Par
             if (v.arc != nullptr)
             {
                 const auto& pts = v.arc->points;
-                const double tn = (start + (double) i / sr) / duration;
+                const double tn = ((start + (double) i / sr) / duration) * v.K - v.slot;
 
                 if (tn > pts.back().timeNorm) v.releasing = true;
 

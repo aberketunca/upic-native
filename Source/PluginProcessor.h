@@ -84,10 +84,13 @@ public:
 
     float durationSecondsForUI() const { return (float) scoreSeconds(); }
     float barsForUI() const { return barsParam->load(); }
-    double scoreSeconds() const;
+    double scoreSeconds() const;     // length of one page
     float bpmForUI() const { return bpmParam->load(); }
 
-    std::atomic<float> playheadNorm { 0.0f };
+    std::atomic<float> playheadNorm { 0.0f };   // 0..1 over the whole song
+    std::atomic<int>   playPage { 0 };          // page the playhead is in
+    std::atomic<float> playLocal { 0.0f };      // 0..1 within that page
+    std::atomic<int>   pageCount { upic::defaultPages };
     std::atomic<bool>  playing { false };
     std::atomic<int>   activePage { 0 };
     std::atomic<int>   scoreRevision { 0 };   // bumped when the score is replaced by loading state

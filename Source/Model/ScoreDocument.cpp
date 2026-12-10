@@ -105,6 +105,16 @@ std::vector<std::vector<ArcPoint>> splitMonotonic(const std::vector<ArcPoint>& i
 ScoreSnapshot* ScoreDocument::makeSnapshot() const
 {
     auto* snap = new ScoreSnapshot();
+    snap->slotOfPage.fill(-1);
+    snap->pageOfSlot.fill(0);
+    int slot = 0;
+    for (int p = 0; p < numPages; ++p)
+    {
+        const bool hasStroke = std::any_of(pages[(size_t) p].begin(), pages[(size_t) p].end(),
+                                           [](const Arc& a) { return a.points.size() >= 2; });
+        if (hasStroke) { snap->slotOfPage[(size_t) p] = slot; snap->pageOfSlot[(size_t) slot] = p; ++slot; }
+    }
+    snap->slots = std::max(1, slot);
     for (const auto& page : pages)
         for (const auto& a : page)
         {

@@ -159,8 +159,10 @@ void SketchEngine::generateFrame(bool playing, double tCenter, double duration, 
     if (playing && snap != nullptr)
         for (const auto& a : snap->arcs)
         {
-            if (a.points.size() < 2 || (! P.allPages && a.page != P.activePage)) continue;
-            if (tn < a.points.front().timeNorm || tn > a.points.back().timeNorm) continue;
+            double aSlot = 0.0, aK = 1.0;
+            if (a.points.size() < 2 || ! arcSlot(*snap, a, P.soloPage, aSlot, aK)) continue;
+            const double tl = tn * aK - aSlot;
+            if (tl < a.points.front().timeNorm || tl > a.points.back().timeNorm) continue;
 
             State* mine = nullptr; State* freeS = nullptr;
             for (auto& s : states)
@@ -206,14 +208,16 @@ void SketchEngine::generateFrame(bool playing, double tCenter, double duration, 
         if (snap != nullptr)
             for (const auto& a : snap->arcs) if (a.id == s.id) { arc = &a; break; }
 
-        if (arc != nullptr && s.seen)
+        double sSlot = 0.0, sK = 1.0;
+        if (arc != nullptr && s.seen && arcSlot(*snap, *arc, P.soloPage, sSlot, sK))
         {
+            const double tl = tn * sK - sSlot;
             const auto& pts = arc->points;
             size_t seg = 0;
-            while (seg + 2 < pts.size() && pts[seg + 1].timeNorm <= tn) ++seg;
+            while (seg + 2 < pts.size() && pts[seg + 1].timeNorm <= tl) ++seg;
             const auto& p = pts[seg]; const auto& q = pts[seg + 1];
             const float span = q.timeNorm - p.timeNorm;
-            const float u = span > 1.0e-7f ? std::clamp((float) (tn - p.timeNorm) / span, 0.0f, 1.0f) : 0.0f;
+            const float u = span > 1.0e-7f ? std::clamp((float) (tl - p.timeNorm) / span, 0.0f, 1.0f) : 0.0f;
             s.lastFreq = p.freqHz * std::pow(q.freqHz / p.freqHz, u);
             s.lastAmp = (p.pressure + (q.pressure - p.pressure) * u) * arc->gain;
         }

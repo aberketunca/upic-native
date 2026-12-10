@@ -213,7 +213,7 @@ void DraftingCanvas::deleteSelected()
 
 void DraftingCanvas::timerCallback()
 {
-    const float ph = proc.playheadNorm.load(std::memory_order_relaxed);
+    const float ph = proc.playPage.load(std::memory_order_relaxed) == page ? proc.playLocal.load(std::memory_order_relaxed) : -1.0f;
     const bool idleFade = cursorInside && juce::Time::getMillisecondCounter() - lastMoveMs < 1400;
     const float bpm = proc.bpmForUI(), dur = proc.barsForUI();
     const bool gridChanged = ! juce::approximatelyEqual(bpm, lastBpm) || ! juce::approximatelyEqual(dur, lastDur);
@@ -246,7 +246,7 @@ void DraftingCanvas::paint(juce::Graphics& g)
         drawGrid(g);
 
     if (showGhost)
-        for (int p = 0; p < numPages; ++p)
+        for (int p = 0; p < proc.pageCount.load(); ++p)
             if (p != page)
                 for (const auto& a : proc.score.arcs(p))
                     drawArc(g, a, col::ghost, 1.0f);
@@ -262,8 +262,9 @@ void DraftingCanvas::paint(juce::Graphics& g)
         drawArc(g, tmp, col::stroke.withAlpha(0.7f), 1.5f);
     }
 
-    const float px = proc.playheadNorm.load(std::memory_order_relaxed) * (float) getWidth();
-    if (proc.playing.load(std::memory_order_relaxed) || px > 0.0f)
+    const bool onThisPage = proc.playPage.load(std::memory_order_relaxed) == page;
+    const float px = proc.playLocal.load(std::memory_order_relaxed) * (float) getWidth();
+    if (onThisPage && (proc.playing.load(std::memory_order_relaxed) || px > 0.0f))
     {
         g.setColour(col::orange);
         g.fillRect(px - 0.5f, 0.0f, 1.0f, (float) getHeight());

@@ -66,6 +66,9 @@ public:
         setWantsKeyboardFocus(false);
     }
 
+    // small orange dot in the corner, used to show which page is playing
+    void setMarked(bool m) { if (m != marked) { marked = m; repaint(); } }
+
     void paintButton(juce::Graphics& g, bool over, bool down) override
     {
         auto r = getLocalBounds().toFloat();
@@ -82,10 +85,19 @@ public:
             g.fillRect(r.removeFromBottom(2.0f).reduced(1.0f, 0.0f));
         }
 
+        if (marked)
+        {
+            g.setColour(col::orange);
+            g.fillEllipse(r.getRight() - 7.0f, r.getY() + 3.0f, 4.0f, 4.0f);
+        }
+
         g.setColour(on ? col::ink : col::textDim);
         g.setFont(mono(12.0f, on));
         g.drawText(getButtonText().toLowerCase(), getLocalBounds(), juce::Justification::centred, false);
     }
+
+private:
+    bool marked = false;
 };
 
 // Small flat rotary: thin ring, one pointer, 270 degree sweep. Drag vertically,

@@ -13,7 +13,7 @@ PageSwitcherBar::PageSwitcherBar(UpicProcessor& p)
 {
     for (auto* c : std::initializer_list<juce::Component*> { &playButton, &stopButton, &loopButton, &hostSyncButton,
                                                               &allPagesButton, &ghostButton, &copyButton, &pasteButton,
-                                                              &clearButton, &bpmBox, &durationBox, &outKnob })
+                                                              &clearButton, &bpmBox, &durationBox, &outKnob, &addPageButton })
         addAndMakeVisible(c);
 
     playButton.onClick = [this] { proc.commands.push({ Command::Type::Play, 0.0f }); };
@@ -23,25 +23,44 @@ PageSwitcherBar::PageSwitcherBar(UpicProcessor& p)
     pasteButton.onClick = [this] { if (onPaste) onPaste(); };
     clearButton.onClick = [this] { if (onClear) onClear(); };
     ghostButton.setToggleState(true, juce::dontSendNotification);
+    // song: pages play one after another (empty pages are skipped). page: audition the page you are on.
     allPagesButton.onStateChange = [this]
     {
-        allPagesButton.setButtonText(allPagesButton.getToggleState() ? "ALL PAGES" : "SOLO PAGE");
+        allPagesButton.setButtonText(allPagesButton.getToggleState() ? "SONG" : "PAGE");
     };
     allPagesButton.onStateChange();
+    addPageButton.onClick = [this] { if (onAddPage) onAddPage(); };
+    rebuildTabs();
+}
 
-    for (int i = 0; i < 8; ++i)
+void PageSwitcherBar::rebuildTabs()
+{
+    tabs.clear();
+    const int n = proc.pageCount.load();
+    for (int i = 0; i < n; ++i)
     {
-        tabs[(size_t) i] = std::make_unique<FlatButton>(juce::String(i + 1), true);
-        tabs[(size_t) i]->setRadioGroupId(1);
-        tabs[(size_t) i]->onClick = [this, i] { if (onPageSelected) onPageSelected(i); };
-        addAndMakeVisible(*tabs[(size_t) i]);
+        auto t = std::make_unique<FlatButton>(juce::String(i + 1), true);
+        t->setRadioGroupId(1);
+        t->onClick = [this, i] { activeIndex = i; if (onPageSelected) onPageSelected(i); };
+        addAndMakeVisible(*t);
+        tabs.push_back(std::move(t));
     }
-    tabs[0]->setToggleState(true, juce::dontSendNotification);
+    addPageButton.setEnabled(n < upic::numPages);
+    activeIndex = juce::jmin(activeIndex, n - 1);
+    tabs[(size_t) activeIndex]->setToggleState(true, juce::dontSendNotification);
+    resized();
 }
 
 void PageSwitcherBar::setActivePage(int page)
 {
-    tabs[(size_t) page]->setToggleState(true, juce::dontSendNotification);
+    activeIndex = juce::jlimit(0, (int) tabs.size() - 1, page);
+    tabs[(size_t) activeIndex]->setToggleState(true, juce::dontSendNotification);
+}
+
+void PageSwitcherBar::setPlayingPage(int page, bool playing)
+{
+    for (size_t i = 0; i < tabs.size(); ++i)
+        tabs[i]->setMarked(playing && (int) i == page);
 }
 
 void PageSwitcherBar::paint(juce::Graphics& g)
@@ -67,9 +86,14 @@ void PageSwitcherBar::resized()
     place(hostSyncButton, 78);
     r.removeFromLeft(10);
 
-    for (auto& t : tabs) place(*t, 26);
+    // tabs share whatever room is left between the left controls and the right-hand buttons
+    const int rightFixed = 3 * 56 + 58 + 58 + 6;
+    const int slots = (int) tabs.size() + 1;
+    const int tabW = juce::jlimit(18, 28, (r.getWidth() - rightFixed) / juce::jmax(1, slots) - 4);
+    for (auto& t : tabs) place(*t, tabW);
+    place(addPageButton, tabW);
     r.removeFromLeft(6);
-    place(allPagesButton, 82);
+    place(allPagesButton, 54);
     place(ghostButton, 54);
 
     // utilities pinned to the right edge

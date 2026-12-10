@@ -22,8 +22,7 @@ public:
         int wave = Sine;
         Envelope env;
         const float* mips = nullptr;   // wtLevels * wtSize floats, or null
-        bool allPages = true;
-        int activePage = 0;
+        int soloPage = -1;             // -1 plays the whole song, otherwise only this page
         float drift = 0.0f;            // 0..1
     };
 
@@ -57,6 +56,7 @@ private:
         float driftTarget = 0.0f, driftValue = 0.0f;
         int driftCounter = 0;
         float pan = 0.0f;
+        double slot = 0.0, K = 1.0;       // position of this voice's page in the song
     };
 
     float rand(Voice& v);   // -1..1

@@ -49,6 +49,8 @@ UpicEditor::~UpicEditor()
 void UpicEditor::timerCallback()
 {
     bar.setPlaying(proc.playing.load(std::memory_order_relaxed));
+    bar.setPlayingPage(proc.playPage.load(std::memory_order_relaxed), proc.playing.load(std::memory_order_relaxed));
+    if (proc.pageCount.load() != (int) bar.tabCount()) bar.rebuildTabs();
     const int rev = proc.scoreRevision.load();
     if (rev != seenScoreRevision)
     {
@@ -85,6 +87,14 @@ UpicEditor::UpicEditor(UpicProcessor& p)
 
     bar.onPageSelected = [this](int i) { selectPage(i); };
     bar.onGhostChanged = [this] { canvas.setShowGhost(bar.ghostEnabled()); };
+    bar.onAddPage = [this]
+    {
+        const int n = proc.pageCount.load();
+        if (n >= upic::numPages) return;
+        proc.pageCount.store(n + 1);
+        bar.rebuildTabs();
+        selectPage(n);
+    };
     bar.onCopy  = [this] { proc.score.copyPage(activePage); };
     bar.onPaste = [this] { proc.score.pastePage(activePage); proc.publishScore(); canvas.repaint(); };
     bar.onClear = [this] { proc.score.clearPage(activePage); proc.publishScore(); canvas.repaint(); };
@@ -183,7 +193,7 @@ void UpicEditor::selectPage(int i)
 bool UpicEditor::keyPressed(const juce::KeyPress& k)
 {
     const auto c = k.getTextCharacter();
-    if (c >= '1' && c <= '8')
+    if (c >= '1' && c <= '9' && c - '1' < proc.pageCount.load())
     {
         selectPage(c - '1');
         return true;

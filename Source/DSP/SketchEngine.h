@@ -30,8 +30,7 @@ public:
         float rolloff = 1.0f;       // 0..4
         float phaseRandom = 0.3f;   // 0..1
         float drift = 0.0f;         // 0..1
-        bool allPages = true;
-        int activePage = 0;
+        int soloPage = -1;          // -1 plays the whole song, otherwise only this page
     };
 
     void prepare(double sampleRate);

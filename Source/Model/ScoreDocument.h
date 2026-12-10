@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cmath>
 #include <vector>
+#include <algorithm>
 
 namespace upic
 {
@@ -24,7 +25,8 @@ struct Arc
     int engineOverrideId = -1;
 };
 
-constexpr int numPages = 8;
+constexpr int numPages = 12;       // most pages a score can hold
+constexpr int defaultPages = 5;     // pages shown in a new score
 constexpr float minFreqHz = 20.0f;
 constexpr float maxFreqHz = 8000.0f;
 
@@ -47,10 +49,31 @@ struct SnapshotArc
     std::vector<ArcPoint> points;   // time-ordered
 };
 
+// Pages play one after another in page order; pages with no strokes are skipped.
+// slotOfPage gives each non-empty page its position in the song (-1 when skipped).
 struct ScoreSnapshot
 {
     std::vector<SnapshotArc> arcs;
+    std::array<int, numPages> slotOfPage {};
+    std::array<int, numPages> pageOfSlot {};
+    int slots = 1;      // number of non-empty pages, at least 1
 };
+
+// Where an arc sits in the song. Song time t (0..1 over all slots) maps to page-local
+// time t * K - slot. soloPage >= 0 plays that page alone (K = 1, slot = 0).
+inline bool arcSlot(const ScoreSnapshot& s, const SnapshotArc& a, int soloPage, double& slot, double& K)
+{
+    if (soloPage >= 0)
+    {
+        if (a.page != soloPage) return false;
+        slot = 0.0; K = 1.0;
+        return true;
+    }
+    const int sl = s.slotOfPage[(size_t) a.page];
+    if (sl < 0) return false;
+    slot = sl; K = s.slots;
+    return true;
+}
 
 // Splits a hand-drawn stroke wherever it reverses direction in time, so each
 // piece is a function of time. Backwards pieces are reversed. A "C" becomes
