@@ -166,7 +166,21 @@ void UpicProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuf
     {
         switch (c.type)
         {
-            case upic::Command::Type::Play: isPlaying = true; break;
+            case upic::Command::Type::Play:
+            {
+                // Play always starts from the top of the page being edited. In song mode that is the
+                // page's place in the song; an empty page starts at the next page that has strokes.
+                isPlaying = true;
+                int startSlot = 0;
+                if (allPagesParam->load() > 0.5f && currentSnap != nullptr)
+                {
+                    const int page = activePage.load(std::memory_order_relaxed);
+                    for (int p = page; p < upic::numPages; ++p)
+                        if (currentSnap->slotOfPage[(size_t) p] >= 0) { startSlot = currentSnap->slotOfPage[(size_t) p]; break; }
+                }
+                positionSeconds = (double) startSlot * scoreSeconds();
+                break;
+            }
             case upic::Command::Type::Stop: isPlaying = false; positionSeconds = 0.0; break;
             case upic::Command::Type::Seek: positionSeconds = (double) c.value * scoreSeconds() * (currentSnap != nullptr ? currentSnap->slots : 1); break;
         }
