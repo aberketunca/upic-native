@@ -1,2 +1,0 @@
-# Empty dependencies file for UPICNative_VST3.
-# This may be replaced when dependencies are built.
