@@ -1,2 +1,5 @@
 build/
-build.log
+build-*/
+*.log
+dist/
+.DS_Store

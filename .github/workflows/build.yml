@@ -17,12 +17,12 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item "build/UPICNative_artefacts/Release/Standalone/UPIC Native.exe" dist/
-          Compress-Archive -Path dist/* -DestinationPath UPIC-Native-Windows.zip
+          Copy-Item "build/UPICNative_artefacts/Release/Standalone/UPIC.exe" dist/
+          Compress-Archive -Path dist/* -DestinationPath UPIC-Windows.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: UPIC-Native-Windows
-          path: UPIC-Native-Windows.zip
+          name: UPIC-Windows
+          path: UPIC-Windows.zip
 
   macos:
     runs-on: macos-latest
@@ -32,9 +32,8 @@ jobs:
         run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
       - name: Build standalone
         run: cmake --build build --config Release --target UPICNative_Standalone
-      - name: Package
-        run: ditto -c -k --sequesterRsrc --keepParent "build/UPICNative_artefacts/Release/Standalone/UPIC Native.app" UPIC-Native-macOS.zip
+      # the CMake post-build step already writes dist/UPIC.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: UPIC-Native-macOS
-          path: UPIC-Native-macOS.zip
+          name: UPIC-macOS
+          path: dist/UPIC.zip
