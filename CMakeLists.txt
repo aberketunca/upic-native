@@ -119,7 +119,7 @@ juce_add_gui_app(UPICScreens PRODUCT_NAME "UPICScreens")
 set_target_properties(UPICScreens PROPERTIES EXCLUDE_FROM_ALL TRUE)
 target_sources(UPICScreens PRIVATE tools/screenshot/main.cpp ${UPIC_SOURCES})
 target_compile_definitions(UPICScreens PRIVATE
-  JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 UPIC_HAVE_MP3=${UPIC_MP3})
+  JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1 UPIC_HAVE_MP3=${UPIC_MP3})
 target_link_libraries(UPICScreens PRIVATE
   juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
 if(UPIC_MP3)
