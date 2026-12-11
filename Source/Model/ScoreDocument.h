@@ -88,7 +88,13 @@ public:
     int addArc(int page, std::vector<ArcPoint> points, int group = 0);
     int newGroup() { return nextGroup++; }
     void reserveGroup(int g) { nextGroup = std::max(nextGroup, g + 1); }
-    void clearAll() { for (auto& p : pages) p.clear(); }
+    void clearAll() { for (auto& p : pages) p.clear(); clearHistory(); }
+
+    // Undo history. Call pushUndo() just before changing the score.
+    void pushUndo();
+    bool undo();
+    bool redo();
+    void clearHistory() { undoStack.clear(); redoStack.clear(); }
     int groupOf(int arcId) const;
     bool removeArc(int arcId);
     void clearPage(int page);
@@ -105,6 +111,8 @@ public:
 
 private:
     std::array<std::vector<Arc>, numPages> pages;
+    using Pages = std::array<std::vector<Arc>, numPages>;
+    std::vector<Pages> undoStack, redoStack;
     std::vector<Arc> clipboard;
     int nextId = 1;
     int nextGroup = 1;

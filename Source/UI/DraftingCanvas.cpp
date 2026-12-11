@@ -98,7 +98,9 @@ ArcPoint DraftingCanvas::makePoint(const juce::MouseEvent& e) const
 
 void DraftingCanvas::mouseDown(const juce::MouseEvent& e)
 {
-    if (auto* top = getTopLevelComponent()) top->grabKeyboardFocus();
+    // keys (space, delete, undo) are handled by the editor, so it must hold keyboard focus
+    if (auto* ed = findParentComponentOfClass<juce::AudioProcessorEditor>()) ed->grabKeyboardFocus();
+    movePushedUndo = false;
     lastMoveMs = juce::Time::getMillisecondCounter();
     cursorPos = e.position;
 
@@ -128,6 +130,7 @@ void DraftingCanvas::mouseDrag(const juce::MouseEvent& e)
             const auto n = toNorm(e.position);
             const float dt = n.x - lastNorm.x;
             const float ratio = freqFromY(n.y) / freqFromY(lastNorm.y);
+            if (! movePushedUndo) { proc.score.pushUndo(); movePushedUndo = true; }   // one undo step per drag
             const int group = proc.score.groupOf(selectedArc);
             for (auto& arc : proc.score.arcs(page))
                 if (arc.id == selectedArc || (group != 0 && arc.group == group))
@@ -172,6 +175,7 @@ void DraftingCanvas::commitStroke()
     {
         auto pts = lineMode ? stroke : simplify(stroke, 0.0025f);
         auto pieces = splitMonotonic(pts);
+        if (! pieces.empty()) proc.score.pushUndo();
         // pieces of one stroke share a group so they select, move and delete together
         const int group = pieces.size() > 1 ? proc.score.newGroup() : 0;
         selectedArc = -1;
@@ -204,6 +208,7 @@ void DraftingCanvas::deleteSelected()
 {
     if (selectedArc >= 0)
     {
+        proc.score.pushUndo();
         proc.score.removeArc(selectedArc);
         proc.publishScore();
     }

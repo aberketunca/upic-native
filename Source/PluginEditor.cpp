@@ -114,8 +114,8 @@ UpicEditor::UpicEditor(UpicProcessor& p)
         selectPage(n);
     };
     bar.onCopy  = [this] { proc.score.copyPage(activePage); };
-    bar.onPaste = [this] { proc.score.pastePage(activePage); proc.publishScore(); canvas.repaint(); };
-    bar.onClear = [this] { proc.score.clearPage(activePage); proc.publishScore(); canvas.repaint(); };
+    bar.onPaste = [this] { proc.score.pushUndo(); proc.score.pastePage(activePage); proc.publishScore(); canvas.repaint(); };
+    bar.onClear = [this] { proc.score.pushUndo(); proc.score.clearPage(activePage); proc.publishScore(); canvas.repaint(); };
 
     setLookAndFeel(&laf);
     auto percent = [](float v) { return juce::String(juce::roundToInt(v)) + "%"; };
@@ -201,6 +201,13 @@ void UpicEditor::showWaveMenu()
                        });
 }
 
+void UpicEditor::afterScoreChange()
+{
+    canvas.clearSelection();
+    proc.publishScore();
+    canvas.repaint();
+}
+
 void UpicEditor::selectPage(int i)
 {
     activePage = i;
@@ -210,6 +217,32 @@ void UpicEditor::selectPage(int i)
 
 bool UpicEditor::keyPressed(const juce::KeyPress& k)
 {
+    const auto mods = k.getModifiers();
+    const int code = k.getKeyCode();
+    if (mods.isCommandDown() || mods.isCtrlDown())
+    {
+        const bool shift = mods.isShiftDown();
+        if (code == 'Z' || code == 'z')
+        {
+            if (shift ? proc.score.redo() : proc.score.undo()) afterScoreChange();
+            return true;
+        }
+        if (code == 'Y' || code == 'y')
+        {
+            if (proc.score.redo()) afterScoreChange();
+            return true;
+        }
+        if (code == 'C' || code == 'c') { proc.score.copyPage(activePage); return true; }
+        if (code == 'V' || code == 'v')
+        {
+            proc.score.pushUndo();
+            proc.score.pastePage(activePage);
+            afterScoreChange();
+            return true;
+        }
+        return false;
+    }
+
     const auto c = k.getTextCharacter();
     if (c >= '1' && c <= '9' && c - '1' < proc.pageCount.load())
     {

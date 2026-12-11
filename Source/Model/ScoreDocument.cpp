@@ -165,6 +165,31 @@ bool ScoreDocument::removeArc(int arcId)
     return removed;
 }
 
+void ScoreDocument::pushUndo()
+{
+    undoStack.push_back(pages);
+    if (undoStack.size() > 200) undoStack.erase(undoStack.begin());
+    redoStack.clear();
+}
+
+bool ScoreDocument::undo()
+{
+    if (undoStack.empty()) return false;
+    redoStack.push_back(pages);
+    pages = std::move(undoStack.back());
+    undoStack.pop_back();
+    return true;
+}
+
+bool ScoreDocument::redo()
+{
+    if (redoStack.empty()) return false;
+    undoStack.push_back(pages);
+    pages = std::move(redoStack.back());
+    redoStack.pop_back();
+    return true;
+}
+
 void ScoreDocument::clearPage(int page) { pages[(size_t) page].clear(); }
 void ScoreDocument::copyPage(int page)  { clipboard = pages[(size_t) page]; }
 

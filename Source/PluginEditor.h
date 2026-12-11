@@ -23,6 +23,7 @@ private:
     void visibilityChanged() override;
     void takeKeyboardFocus();
     void selectPage(int);
+    void afterScoreChange();
 
     upic::ui::HardwareLookAndFeel laf;   // declared first so it outlives every child
     UpicProcessor& proc;

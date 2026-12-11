@@ -15,6 +15,7 @@ public:
     void setPage(int page);
     void setShowGhost(bool b) { showGhost = b; repaint(); }
     void deleteSelected();
+    void clearSelection() { selectedArc = -1; repaint(); }
 
     void paint(juce::Graphics&) override;
     void resized() override;
@@ -45,6 +46,7 @@ private:
     std::vector<ArcPoint> stroke;
     bool lineMode = false;
     int selectedArc = -1;
+    bool movePushedUndo = false;
     juce::Point<float> lastNorm;
 
     juce::Point<float> cursorPos;
