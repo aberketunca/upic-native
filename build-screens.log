@@ -1,0 +1,27 @@
+[ 34%] Built target shine
+[ 36%] Generating UPICScreens_artefacts/JuceLibraryCode/UPICScreens/PkgInfo
+[ 41%] Building CXX object CMakeFiles/UPICScreens.dir/Source/PluginProcessor.cpp.o
+[ 41%] Building CXX object CMakeFiles/UPICScreens.dir/Source/Recorder.cpp.o
+[ 36%] Building CXX object CMakeFiles/UPICScreens.dir/tools/screenshot/main.cpp.o
+[ 41%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/VoiceManager.cpp.o
+[ 43%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/Wavetable.cpp.o
+[ 46%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/Stft.cpp.o
+[ 51%] Building CXX object CMakeFiles/UPICScreens.dir/Source/Model/ScoreDocument.cpp.o
+[ 51%] Building CXX object CMakeFiles/UPICScreens.dir/Source/PluginEditor.cpp.o
+[ 53%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/SpectralFilter.cpp.o
+[ 56%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/SketchEngine.cpp.o
+[ 56%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/GlitchFX.cpp.o
+[ 58%] Building CXX object CMakeFiles/UPICScreens.dir/Source/DSP/MasterFX.cpp.o
+/Users/berke/Desktop/tapes/upic/upic-native/tools/screenshot/main.cpp:82:58: error: no member named 'runDispatchLoopUntil' in 'juce::MessageManager'
+   82 | void pump(int ms) { juce::MessageManager::getInstance()->runDispatchLoopUntil(ms); }
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  ^
+[ 60%] Building CXX object CMakeFiles/UPICScreens.dir/Source/UI/DraftingCanvas.cpp.o
+[ 63%] Building CXX object CMakeFiles/UPICScreens.dir/Source/UI/PageSwitcherBar.cpp.o
+[ 65%] Building CXX object CMakeFiles/UPICScreens.dir/Source/MacWindowStyle.mm.o
+[ 65%] Building CXX object CMakeFiles/UPICScreens.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.mm.o
+1 error generated.
+make[3]: *** [CMakeFiles/UPICScreens.dir/tools/screenshot/main.cpp.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [CMakeFiles/UPICScreens.dir/all] Error 2
+make[1]: *** [CMakeFiles/UPICScreens.dir/rule] Error 2
+make: *** [UPICScreens] Error 2

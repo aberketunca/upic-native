@@ -20,6 +20,8 @@ public:
 private:
     void timerCallback() override;
     void parentHierarchyChanged() override;
+    void visibilityChanged() override;
+    void takeKeyboardFocus();
     void selectPage(int);
 
     upic::ui::HardwareLookAndFeel laf;   // declared first so it outlives every child

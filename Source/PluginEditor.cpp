@@ -61,8 +61,26 @@ void UpicEditor::timerCallback()
 
 // In the standalone app the stock window paints its own petrol-blue title bar.
 // Switch to the system title bar and match the window colour to the UI.
+// Space and the number keys only work while the editor holds keyboard focus. Nothing
+// gives it focus when the window first opens, so take it once the window is showing.
+void UpicEditor::takeKeyboardFocus()
+{
+    juce::Component::SafePointer<UpicEditor> self(this);
+    juce::Timer::callAfterDelay(150, [self]
+    {
+        if (self != nullptr && self->isShowing() && ! self->hasKeyboardFocus(true))
+            self->grabKeyboardFocus();
+    });
+}
+
+void UpicEditor::visibilityChanged()
+{
+    if (isVisible()) takeKeyboardFocus();
+}
+
 void UpicEditor::parentHierarchyChanged()
 {
+    takeKeyboardFocus();
     if (windowStyled || ! juce::JUCEApplicationBase::isStandaloneApp()) return;
     if (auto* w = dynamic_cast<juce::DocumentWindow*>(getTopLevelComponent()))
     {

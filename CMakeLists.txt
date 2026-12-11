@@ -51,8 +51,7 @@ else()
   set(UPIC_MP3 0)
 endif()
 
-target_sources(UPICNative PRIVATE
-  $<$<BOOL:${APPLE}>:Source/MacWindowStyle.mm>
+set(UPIC_SOURCES
   Source/Recorder.cpp
   Source/PluginProcessor.cpp
   Source/PluginEditor.cpp
@@ -66,6 +65,11 @@ target_sources(UPICNative PRIVATE
   Source/DSP/MasterFX.cpp
   Source/UI/DraftingCanvas.cpp
   Source/UI/PageSwitcherBar.cpp)
+if(APPLE)
+  list(APPEND UPIC_SOURCES Source/MacWindowStyle.mm)
+endif()
+
+target_sources(UPICNative PRIVATE ${UPIC_SOURCES})
 
 target_compile_definitions(UPICNative PUBLIC
   JUCE_WEB_BROWSER=0
@@ -107,4 +111,17 @@ Turn the volume down first.
     COMMAND ditto -c -k --sequesterRsrc --keepParent "${UPIC_DIST}/UPIC" "${UPIC_DIST}/UPIC.zip"
     COMMENT "Packaging dist/UPIC/UPIC.app and dist/UPIC.zip"
     VERBATIM)
+endif()
+
+# Developer tool, not part of the default build: renders the editor with a demo score to
+# PNG files for the README.   cmake --build build --target UPICScreens
+juce_add_gui_app(UPICScreens PRODUCT_NAME "UPICScreens")
+set_target_properties(UPICScreens PROPERTIES EXCLUDE_FROM_ALL TRUE)
+target_sources(UPICScreens PRIVATE tools/screenshot/main.cpp ${UPIC_SOURCES})
+target_compile_definitions(UPICScreens PRIVATE
+  JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 UPIC_HAVE_MP3=${UPIC_MP3})
+target_link_libraries(UPICScreens PRIVATE
+  juce::juce_audio_utils juce::juce_dsp juce::juce_recommended_config_flags)
+if(UPIC_MP3)
+  target_link_libraries(UPICScreens PRIVATE shine)
 endif()
